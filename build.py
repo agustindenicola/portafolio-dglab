@@ -178,7 +178,7 @@ def project_card(i, p, featured=False, extra=""):
     <a class="{css}" href="proyectos/{p['slug']}.html" style="--accent: {acento(i)}" data-tilt>
       <div class="card-cover">{cover(p)}</div>
       <div class="card-body">
-        <div class="card-top"><span class="card-num">{i + 1:02d}</span><span class="tag">{escape(p['tipo'])}</span></div>
+        <div class="card-top"><span class="card-num">{i + 1:02d}</span><span class="tag">{escape(p['rubro'])}</span></div>
         <h3>{escape(p['titulo'])}</h3>
         <p>{escape(p['resumen'])}</p>
         <ul class="chips">{chips(p['stack'])}</ul>
@@ -344,7 +344,7 @@ def project_page(i, p):
 <main class="project" style="--accent: {acento(i)}">
   <section class="project-hero">
     <a class="back" href="../index.html#proyectos">← Todos los proyectos</a>
-    <div class="card-top"><span class="card-num">{i + 1:02d}</span><span class="tag">{escape(p['tipo'])}</span></div>
+    <div class="card-top"><span class="card-num">{i + 1:02d}</span><span class="tag">{escape(p['rubro'])}</span></div>
     <h1>{escape(p['titulo'])}</h1>
     <p class="lead">{escape(p['resumen'])}</p>
     <ul class="chips">{chips(p['stack'])}</ul>
