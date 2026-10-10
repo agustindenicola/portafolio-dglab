@@ -16,6 +16,13 @@ PERFIL = {
         "DGLab es el estudio de Agustín Denicola. Trabajo directo con cada cliente, desde la primera charla "
         "hasta tener la herramienta online y funcionando."
     ),
+    "ciudad": "Zárate",
+    "zona": "Desde Zárate, para negocios de cualquier zona: en persona o por videollamada.",
+    "sobre_mi": (
+        "Desarrollo sistemas a medida desde Zárate para negocios de cualquier zona. Me ocupo de todo el "
+        "proceso: entender cómo trabajás, diseñar, programar, publicar y acompañarte después. "
+        "No hay intermediarios: hablás siempre conmigo."
+    ),
     "email": "labdglab@gmail.com",
     "whatsapp": "5493487207561",  # formato wa.me: 549 + caracteristica + numero
     "linkedin": "",  # ej: "https://www.linkedin.com/in/usuario"
@@ -232,4 +239,27 @@ PROCESO = [
     ("Prototipo rápido", "Ves una primera versión funcionando con tus propios datos."),
     ("Ajustes con uso real", "La usás, nos contás qué falta y lo corregimos."),
     ("Online y con soporte", "Queda publicada, con copias de seguridad y soporte."),
+]
+
+# "Arma tu consulta": opciones que el cliente toca para armar el mensaje de WhatsApp.
+RUBROS = ["Comercio", "Gastronomía", "Salud", "Autos", "Servicios", "Industria", "Institución", "Otro"]
+NECESIDADES = [
+    "Ordenar stock y ventas",
+    "Turnos online",
+    "Pedidos por WhatsApp",
+    "Reemplazar un Excel",
+    "Ver mis números claros",
+    "Automatizar tareas",
+    "Usar inteligencia artificial",
+    "Una página web",
+]
+
+PREGUNTAS = [
+    ("¿Cuánto cuesta?", "Depende de lo que necesites. Primero entendemos tu caso y después te pasamos una propuesta clara y por etapas, para que empieces por lo que más te sirve."),
+    ("¿Cuánto tarda?", "Depende del alcance. Siempre buscamos que veas rápido una primera versión funcionando con tus datos, y la mejoramos con el uso real."),
+    ("¿Tengo que saber de computación?", "No. Diseñamos pensando en quien la va a usar todos los días, en la compu o en el celular."),
+    ("Ya uso un Excel u otro sistema, ¿empiezo de cero?", "No. Partimos de lo que ya tenés e importamos tus datos para no perder nada."),
+    ("¿Los datos son míos?", "Sí. La información es tuya, con copias de seguridad, y la podés descargar en Excel cuando quieras."),
+    ("¿Qué pasa si después quiero cambios?", "Se pueden sumar ajustes y funciones nuevas. Te acompañamos después de la entrega."),
+    ("¿Trabajan solo en Zárate?", "No. Estamos en Zárate y trabajamos con negocios de cualquier zona, en persona o por videollamada."),
 ]

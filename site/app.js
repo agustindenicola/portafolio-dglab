@@ -93,3 +93,42 @@ if (!reduceMotion && window.matchMedia("(hover: hover)").matches) {
     });
   });
 }
+
+// "Contanos tu caso": arma el mensaje de WhatsApp con lo que el cliente toca.
+const builder = document.querySelector("#consulta");
+if (builder) {
+  const preview = document.querySelector("#consulta-preview");
+  const send = document.querySelector("#consulta-enviar");
+  const detail = document.querySelector("#consulta-detalle");
+  const name = document.querySelector("#consulta-nombre");
+  const selected = (group) =>
+    [...builder.querySelectorAll(`[data-group="${group}"] .choice.on`)].map((button) => button.dataset.value);
+  const listar = (items) => (items.length > 1 ? `${items.slice(0, -1).join(", ")} y ${items[items.length - 1]}` : items[0] || "");
+  const update = () => {
+    const rubro = selected("rubro")[0];
+    const necesidades = selected("necesidad").map((item) => item.charAt(0).toLowerCase() + item.slice(1));
+    const partes = [`Hola DGLab!${name.value.trim() ? ` Soy ${name.value.trim()}.` : ""}`];
+    if (rubro === "Institución") partes.push("Les escribo de una institución.");
+    else if (rubro && rubro !== "Otro") partes.push(`Tengo un negocio de ${rubro.toLowerCase()}.`);
+    partes.push(necesidades.length ? `Me interesa: ${listar(necesidades)}.` : "Vi su página y quería consultar por un proyecto.");
+    if (detail.value.trim()) partes.push(`Hoy: ${detail.value.trim()}`);
+    const mensaje = partes.join(" ");
+    preview.textContent = mensaje;
+    send.href = `https://wa.me/${builder.dataset.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+  };
+  builder.querySelectorAll(".choices").forEach((group) => {
+    group.addEventListener("click", (event) => {
+      const button = event.target.closest(".choice");
+      if (!button) return;
+      if (group.hasAttribute("data-single")) {
+        group.querySelectorAll(".choice").forEach((other) => other !== button && other.classList.remove("on"));
+      }
+      button.classList.toggle("on");
+      button.setAttribute("aria-pressed", button.classList.contains("on"));
+      update();
+    });
+  });
+  [detail, name].forEach((field) => field.addEventListener("input", update));
+  builder.addEventListener("submit", (event) => event.preventDefault());
+  update();
+}

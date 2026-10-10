@@ -9,7 +9,9 @@ from urllib.parse import quote
 
 from PIL import Image
 
-from proyectos import PERFIL, PROCESO, PROYECTOS, SERVICIOS
+import json
+
+from proyectos import NECESIDADES, PERFIL, PREGUNTAS, PROCESO, PROYECTOS, RUBROS, SERVICIOS
 
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "site"
@@ -79,10 +81,29 @@ def head(title, description, path, depth=0):
 {FONTS}
 <link rel="stylesheet" href="{prefix}styles.css" />
 <script>document.documentElement.classList.add("js");</script>
+{datos_google() if depth == 0 else ""}
 <script src="{prefix}app.js" defer></script>
 </head>
 <body>
 <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>"""
+
+
+def datos_google():
+    # Ficha para buscadores: negocio local en Zarate que atiende cualquier zona.
+    data = {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": PERFIL["marca"],
+        "description": PERFIL["bajada"],
+        "url": SITE_URL,
+        "image": f"{SITE_URL}/img/og-dglab.jpg",
+        "email": PERFIL["email"],
+        "telephone": "+" + PERFIL["whatsapp"],
+        "founder": {"@type": "Person", "name": PERFIL["nombre"]},
+        "address": {"@type": "PostalAddress", "addressLocality": PERFIL["ciudad"], "addressRegion": "Buenos Aires", "addressCountry": "AR"},
+        "areaServed": [{"@type": "City", "name": PERFIL["ciudad"]}, {"@type": "Country", "name": "Argentina"}],
+    }
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
 
 
 def nav(depth=0):
@@ -95,6 +116,7 @@ def nav(depth=0):
       <a href="{prefix}index.html#proyectos">Proyectos</a>
       <a href="{prefix}index.html#servicios">Servicios</a>
       <a href="{prefix}index.html#como-trabajamos">Cómo trabajamos</a>
+      <a href="{prefix}index.html#preguntas">Preguntas</a>
       <a class="button button-small" href="{prefix}index.html#contacto">Hablemos</a>
     </nav>
   </div>
@@ -106,9 +128,9 @@ def whatsapp_url():
     return f"https://wa.me/{PERFIL['whatsapp']}?text={text}"
 
 
-def contact_links():
+def contact_links(whatsapp=True):
     links = []
-    if PERFIL.get("whatsapp"):
+    if whatsapp and PERFIL.get("whatsapp"):
         links.append(f'<a class="button button-white" href="{whatsapp_url()}" target="_blank" rel="noopener">Escribinos por WhatsApp</a>')
     if PERFIL.get("email"):
         links.append(f'<a class="button button-ghost" href="mailto:{PERFIL["email"]}?subject={quote("Consulta por un proyecto")}">{escape(PERFIL["email"])}</a>')
@@ -126,6 +148,7 @@ def footer(depth=0):
   <div class="footer-inner">
     <img src="{prefix}img/dglab-logo-blanco.png" alt="{PERFIL['marca']}" width="137" height="36" />
     <p>{escape(PERFIL['fundador'])}</p>
+    <p class="footer-zone">📍 {escape(PERFIL['zona'])}</p>
     <p class="footer-note">Las capturas usan datos de ejemplo y los nombres de clientes se omiten por confidencialidad. © 2026 {PERFIL['marca']}.</p>
   </div>
 </footer>
@@ -184,13 +207,18 @@ def index():
         f'<li class="reveal"><span class="step">{i:02d}</span><h3>{escape(t)}</h3><p>{escape(d)}</p></li>' for i, (t, d) in enumerate(PROCESO, 1)
     )
     marquesina = "".join(f"<span>{escape(m)}</span><i>✦</i>" for m in MARQUESINA)
-    html = head(f"{PERFIL['marca']} · {PERFIL['rol']}", PERFIL["bajada"], "")
+    opciones_rubro = "".join(f'<button type="button" class="choice" data-value="{escape(r)}">{escape(r)}</button>' for r in RUBROS)
+    necesidades = "".join(f'<button type="button" class="choice" data-value="{escape(n)}">{escape(n)}</button>' for n in NECESIDADES)
+    preguntas = "".join(
+        f'<details class="faq-item"><summary>{escape(q)}<span aria-hidden="true">+</span></summary><p>{escape(a)}</p></details>' for q, a in PREGUNTAS
+    )
+    html = head(f"{PERFIL['marca']} · {PERFIL['rol']} en {PERFIL['ciudad']}", f"{PERFIL['bajada']} {PERFIL['zona']}", "")
     html += nav()
     html += f"""
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-text">
-      <p class="pill"><span class="dot"></span>{escape(PERFIL['rol'])}</p>
+      <p class="pill"><span class="dot"></span>{escape(PERFIL['rol'])} · desde {escape(PERFIL['ciudad'])} para todo el país</p>
       <h1>{titulo_portada()}</h1>
       <p class="lead">{escape(PERFIL['bajada'])}</p>
       <div class="actions">
@@ -264,11 +292,53 @@ def index():
   <ol class="process">{proceso}</ol>
 </section>
 
+<section class="section about reveal">
+  <div class="about-card">
+    <span class="monogram" aria-hidden="true">AD</span>
+    <div>
+      <p class="eyebrow">Quién está detrás</p>
+      <h2>{escape(PERFIL['nombre'])}</h2>
+      <p class="about-role">Fundador de {PERFIL['marca']}</p>
+      <p class="lead">{escape(PERFIL['sobre_mi'])}</p>
+    </div>
+  </div>
+</section>
+
+<section id="preguntas" class="section">
+  <div class="section-head reveal">
+    <p class="eyebrow">Preguntas frecuentes</p>
+    <h2>Lo que todos preguntan <span class="grad">antes de arrancar</span></h2>
+  </div>
+  <div class="faq">{preguntas}</div>
+</section>
+
 <section id="contacto" class="contact reveal">
-  <p class="eyebrow eyebrow-dark">Contacto</p>
-  <h2>¿Tenés un proceso que hoy te come tiempo?</h2>
-  <p class="lead">Coordiná una primera reunión de asesoramiento, sin compromiso. Contanos cómo lo hacés hoy y te mostramos cómo lo resolveríamos.</p>
-  <div class="actions">{contact_links()}</div>
+  <div class="contact-grid">
+    <div>
+      <p class="eyebrow eyebrow-dark">Contacto</p>
+      <h2>Contanos tu caso</h2>
+      <p class="lead">Tocá tu rubro y lo que necesitás: el mensaje se arma solo y lo mandás por WhatsApp. Te respondemos nosotros, no un bot.</p>
+      <form class="builder" id="consulta" data-whatsapp="{PERFIL['whatsapp']}">
+        <p class="builder-label">Mi negocio es…</p>
+        <div class="choices" data-group="rubro" data-single>{opciones_rubro}</div>
+        <p class="builder-label">Me interesa…</p>
+        <div class="choices" data-group="necesidad">{necesidades}</div>
+        <label class="builder-label" for="consulta-detalle">Contanos cómo lo hacés hoy (opcional)</label>
+        <textarea id="consulta-detalle" rows="2" maxlength="400" placeholder="Ej: llevo el stock en un Excel y los pedidos llegan por WhatsApp"></textarea>
+        <label class="builder-label" for="consulta-nombre">Tu nombre (opcional)</label>
+        <input id="consulta-nombre" type="text" maxlength="60" autocomplete="name" />
+      </form>
+      <div class="actions">{contact_links(whatsapp=False)}</div>
+    </div>
+    <div class="chat" aria-live="polite">
+      <div class="chat-head"><span class="chat-avatar">DG</span><div><b>DGLab</b><small>en línea</small></div></div>
+      <div class="chat-body">
+        <p class="bubble bubble-in">¡Hola! Contanos qué necesitás 👋</p>
+        <p class="bubble bubble-out" id="consulta-preview">Hola DGLab! Vi su página y quería consultar por un proyecto.</p>
+      </div>
+      <a class="button chat-send" id="consulta-enviar" href="{whatsapp_url()}" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+    </div>
+  </div>
 </section>
 </main>"""
     html += footer()
