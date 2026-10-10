@@ -14,12 +14,13 @@ from proyectos import PERFIL, PROCESO, PROYECTOS, SERVICIOS
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "site"
 IMG = SITE / "img"
-SITE_URL = "https://agustindenicola.netlify.app"
+SITE_URL = "https://dglab-ar.netlify.app"
 FONTS = (
     '<link rel="preconnect" href="https://fonts.googleapis.com" />'
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />'
-    '<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />'
+    '<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />'
 )
+ICONOS = ["+", "↗", "◇", "⌖"]
 
 
 def size(name):
@@ -32,9 +33,8 @@ def is_tall(name):
     return h > w * 1.2
 
 
-def head(title, description, image, path, depth=0):
+def head(title, description, path, depth=0):
     prefix = "../" * depth
-    og_image = f"{SITE_URL}/img/og-portafolio.jpg"
     return f"""<!doctype html>
 <html lang="es">
 <head>
@@ -42,13 +42,16 @@ def head(title, description, image, path, depth=0):
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(description)}" />
+<meta name="theme-color" content="#0b1f44" />
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content="{PERFIL['marca']}" />
 <meta property="og:title" content="{escape(title)}" />
 <meta property="og:description" content="{escape(description)}" />
-<meta property="og:image" content="{og_image}" />
+<meta property="og:image" content="{SITE_URL}/img/og-dglab.jpg" />
 <meta property="og:url" content="{SITE_URL}/{path}" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="{prefix}favicon.svg" type="image/svg+xml" />
+<link rel="icon" href="{prefix}favicon.png" type="image/png" />
+<link rel="apple-touch-icon" href="{prefix}img/dglab-icono.png" />
 {FONTS}
 <link rel="stylesheet" href="{prefix}styles.css" />
 </head>
@@ -59,35 +62,46 @@ def nav(depth=0):
     prefix = "../" * depth
     return f"""
 <header class="nav">
-  <a class="brand" href="{prefix}index.html"><span class="brand-mark">AD</span>{escape(PERFIL['nombre'])}</a>
-  <nav class="nav-links">
-    <a href="{prefix}index.html#proyectos">Proyectos</a>
-    <a href="{prefix}index.html#como-trabajo">Cómo trabajo</a>
-    <a class="button button-small" href="{prefix}index.html#contacto">Contacto</a>
-  </nav>
+  <div class="nav-inner">
+    <a class="brand" href="{prefix}index.html"><img src="{prefix}img/dglab-logo.png" alt="{PERFIL['marca']}" width="183" height="48" /></a>
+    <nav class="nav-links">
+      <a href="{prefix}index.html#proyectos">Proyectos</a>
+      <a href="{prefix}index.html#servicios">Servicios</a>
+      <a href="{prefix}index.html#como-trabajamos">Cómo trabajamos</a>
+      <a class="button button-small" href="{prefix}index.html#contacto">Contacto</a>
+    </nav>
+  </div>
 </header>"""
 
 
-def contact_links():
+def whatsapp_url():
+    text = quote("Hola, vi la web de DGLab y quería consultar por un proyecto.")
+    return f"https://wa.me/{PERFIL['whatsapp']}?text={text}"
+
+
+def contact_links(dark=False):
+    ghost = "button button-ghost-light" if dark else "button button-ghost"
     links = []
     if PERFIL.get("whatsapp"):
-        text = quote("Hola Agustín, vi tu portafolio y quería consultarte por un proyecto.")
-        links.append(f'<a class="button" href="https://wa.me/{PERFIL["whatsapp"]}?text={text}" target="_blank" rel="noopener">Escribime por WhatsApp</a>')
+        links.append(f'<a class="button" href="{whatsapp_url()}" target="_blank" rel="noopener">Escribinos por WhatsApp</a>')
     if PERFIL.get("email"):
-        css = "button button-ghost" if links else "button"
-        links.append(f'<a class="{css}" href="mailto:{PERFIL["email"]}?subject={quote("Consulta por un proyecto")}">{escape(PERFIL["email"])}</a>')
+        links.append(f'<a class="{ghost}" href="mailto:{PERFIL["email"]}?subject={quote("Consulta por un proyecto")}">{escape(PERFIL["email"])}</a>')
     if PERFIL.get("linkedin"):
-        links.append(f'<a class="button button-ghost" href="{PERFIL["linkedin"]}" target="_blank" rel="noopener">LinkedIn</a>')
+        links.append(f'<a class="{ghost}" href="{PERFIL["linkedin"]}" target="_blank" rel="noopener">LinkedIn</a>')
     if PERFIL.get("github"):
-        links.append(f'<a class="button button-ghost" href="{PERFIL["github"]}" target="_blank" rel="noopener">GitHub</a>')
+        links.append(f'<a class="{ghost}" href="{PERFIL["github"]}" target="_blank" rel="noopener">GitHub</a>')
     return "\n".join(links)
 
 
-def footer():
+def footer(depth=0):
+    prefix = "../" * depth
     return f"""
 <footer class="footer">
-  <span>© 2026 {escape(PERFIL['nombre'])}</span>
-  <span>Las capturas usan datos de ejemplo; los nombres de clientes se omiten por confidencialidad.</span>
+  <div class="footer-inner">
+    <img src="{prefix}img/dglab-logo-blanco.png" alt="{PERFIL['marca']}" width="152" height="40" />
+    <p>{escape(PERFIL['fundador'])}</p>
+    <p class="footer-note">Las capturas usan datos de ejemplo y los nombres de clientes se omiten por confidencialidad. © 2026 {PERFIL['marca']}.</p>
+  </div>
 </footer>
 </body>
 </html>"""
@@ -96,7 +110,8 @@ def footer():
 def cover(p, prefix=""):
     if p.get("portada"):
         foco = f' style="object-position: {p["foco"]}"' if p.get("foco") else ""
-        return f'<img src="{prefix}img/{p["portada"]}" alt="{escape(p["titulo"])}" loading="lazy" width="{size(p["portada"])[0]}" height="{size(p["portada"])[1]}"{foco} />'
+        w, h = size(p["portada"])
+        return f'<img src="{prefix}img/{p["portada"]}" alt="{escape(p["titulo"])}" loading="lazy" width="{w}" height="{h}"{foco} />'
     return f'<div class="cover-icon"><span>{escape(p.get("icono", "·"))}</span></div>'
 
 
@@ -107,43 +122,49 @@ def chips(items):
 def project_card(p, featured=False):
     css = "card card-featured" if featured else "card"
     return f"""
-  <a class="{css}" href="proyectos/{p['slug']}.html">
-    <div class="card-cover">{cover(p)}</div>
-    <div class="card-body">
-      <p class="eyebrow">{escape(p['tipo'])}</p>
-      <h3>{escape(p['titulo'])}</h3>
-      <p>{escape(p['resumen'])}</p>
-      <ul class="chips">{chips(p['stack'])}</ul>
-      <span class="card-link">Ver proyecto →</span>
-    </div>
-  </a>"""
+    <a class="{css}" href="proyectos/{p['slug']}.html">
+      <div class="card-cover">{cover(p)}</div>
+      <div class="card-body">
+        <p class="tag">{escape(p['tipo'])}</p>
+        <h3>{escape(p['titulo'])}</h3>
+        <p>{escape(p['resumen'])}</p>
+        <ul class="chips">{chips(p['stack'])}</ul>
+        <span class="card-link">Ver proyecto →</span>
+      </div>
+    </a>"""
 
 
 def index():
     first, rest = PROYECTOS[0], PROYECTOS[1:]
-    servicios = "".join(f'<div class="service"><h3>{escape(t)}</h3><p>{escape(d)}</p></div>' for t, d in SERVICIOS)
-    proceso = "".join(
-        f'<li><span class="step">{i}</span><div><h3>{escape(t)}</h3><p>{escape(d)}</p></div></li>' for i, (t, d) in enumerate(PROCESO, 1)
+    servicios = "".join(
+        f'<div class="service"><span class="service-icon">{ICONOS[i % len(ICONOS)]}</span><h3>{escape(t)}</h3><p>{escape(d)}</p></div>'
+        for i, (t, d) in enumerate(SERVICIOS)
     )
-    html = head(f"{PERFIL['nombre']} · {PERFIL['rol']}", PERFIL["bajada"], first["portada"], "")
+    proceso = "".join(
+        f'<li><span class="step">{i}</span><h3>{escape(t)}</h3><p>{escape(d)}</p></li>' for i, (t, d) in enumerate(PROCESO, 1)
+    )
+    html = head(f"{PERFIL['marca']} · {PERFIL['rol']}", PERFIL["bajada"], "")
     html += nav()
     html += f"""
-<main>
 <section class="hero">
-  <p class="eyebrow">{escape(PERFIL['rol'])}</p>
-  <h1>Del Excel desordenado a una app que usa todo el equipo.</h1>
-  <p class="lead">{escape(PERFIL['bajada'])}</p>
-  <div class="actions">
-    <a class="button" href="#proyectos">Ver proyectos</a>
-    <a class="button button-ghost" href="#contacto">Contactame</a>
+  <div class="hero-inner">
+    <p class="eyebrow">{escape(PERFIL['rol'])}</p>
+    <h1>{escape(PERFIL['titulo'])}</h1>
+    <p class="lead">{escape(PERFIL['bajada'])}</p>
+    <div class="actions">
+      <a class="button" href="#proyectos">Ver proyectos</a>
+      <a class="button button-ghost-light" href="{whatsapp_url()}" target="_blank" rel="noopener">Hablemos</a>
+    </div>
+    <ul class="facts">
+      <li><strong>{len(PROYECTOS)}</strong><span>proyectos realizados</span></li>
+      <li><strong>Web · celular · tablet</strong><span>diseñado para cada pantalla</span></li>
+      <li><strong>De la idea al soporte</strong><span>análisis, desarrollo y publicación</span></li>
+    </ul>
   </div>
-  <ul class="facts">
-    <li><strong>{len(PROYECTOS)}</strong><span>proyectos</span></li>
-    <li><strong>Web y celular</strong><span>diseñado para los dos</span></li>
-    <li><strong>De punta a punta</strong><span>idea, desarrollo, publicación y soporte</span></li>
-  </ul>
+  <div class="hero-shot"><img src="img/agencia-reportes.webp" alt="Reportes del sistema de gestión para agencia de autos" width="1440" height="900" /></div>
 </section>
 
+<main>
 <section id="proyectos" class="section">
   <div class="section-head">
     <p class="eyebrow">Proyectos</p>
@@ -155,29 +176,35 @@ def index():
   </div>
 </section>
 
-<section class="section">
+<section id="servicios" class="section">
   <div class="section-head">
-    <p class="eyebrow">Qué hago</p>
-    <h2>Herramientas para el día a día de un negocio</h2>
+    <p class="eyebrow">Servicios</p>
+    <h2>¿Cómo podemos ayudarte?</h2>
   </div>
   <div class="services">{servicios}</div>
+  <div class="callout">
+    <h3>No necesitás tener la solución definida</h3>
+    <p>Si tenés una tarea repetitiva, información desordenada, un proceso que podría funcionar mejor o una idea que querés desarrollar, te ayudamos a analizar alternativas y definir el próximo paso.</p>
+  </div>
 </section>
 
-<section id="como-trabajo" class="section">
+<section id="como-trabajamos" class="section">
   <div class="section-head">
-    <p class="eyebrow">Cómo trabajo</p>
-    <h2>Primero entiendo el problema, después programo</h2>
+    <p class="eyebrow">Cómo trabajamos</p>
+    <h2>Primero entendemos el problema, después programamos</h2>
   </div>
   <ol class="process">{proceso}</ol>
 </section>
+</main>
 
-<section id="contacto" class="section contact">
-  <p class="eyebrow">Contacto</p>
-  <h2>¿Tenés un proceso que hoy te come tiempo?</h2>
-  <p class="lead">Contame cómo lo hacés hoy y te digo cómo lo resolvería.</p>
-  <div class="actions">{contact_links()}</div>
-</section>
-</main>"""
+<section id="contacto" class="contact">
+  <div class="contact-inner">
+    <p class="eyebrow">Contacto</p>
+    <h2>Conversemos sobre tu proyecto</h2>
+    <p class="lead">Coordiná una primera reunión de asesoramiento, sin compromiso.</p>
+    <div class="actions">{contact_links(dark=True)}</div>
+  </div>
+</section>"""
     html += footer()
     (SITE / "index.html").write_text(html, encoding="utf-8")
 
@@ -193,15 +220,19 @@ def project_page(i, p):
       <a href="../img/{name}" target="_blank" rel="noopener"><img src="../img/{name}" alt="{escape(caption)}" loading="lazy" width="{w}" height="{h}" /></a>
       <figcaption>{escape(caption)}</figcaption>
     </figure>"""
-    html = head(f"{p['titulo']} · {PERFIL['nombre']}", p["resumen"], p.get("portada"), f"proyectos/{p['slug']}.html", depth=1)
+    html = head(f"{p['titulo']} · {PERFIL['marca']}", p["resumen"], f"proyectos/{p['slug']}.html", depth=1)
     html += nav(depth=1)
     html += f"""
+<section class="project-hero">
+  <div class="hero-inner">
+    <a class="back" href="../index.html#proyectos">← Todos los proyectos</a>
+    <p class="eyebrow">{escape(p['tipo'])}</p>
+    <h1>{escape(p['titulo'])}</h1>
+    <p class="lead">{escape(p['resumen'])}</p>
+    <ul class="chips chips-light">{chips(p['stack'])}</ul>
+  </div>
+</section>
 <main class="project">
-  <a class="back" href="../index.html#proyectos">← Todos los proyectos</a>
-  <p class="eyebrow">{escape(p['tipo'])}</p>
-  <h1>{escape(p['titulo'])}</h1>
-  <p class="lead">{escape(p['resumen'])}</p>
-  <ul class="chips">{chips(p['stack'])}</ul>
   {'' if p.get('portada') else f'<div class="project-icon">{cover(p, "../")}</div>'}
   <div class="project-grid">
     <section>
@@ -210,23 +241,31 @@ def project_page(i, p):
       <h2>Resultado</h2>
       <p>{escape(p['resultado'])}</p>
     </section>
-    <section>
-      <h2>Lo que hice</h2>
+    <section class="panel">
+      <h2>Lo que hicimos</h2>
       <ul class="checks">{''.join(f'<li>{escape(item)}</li>' for item in p['solucion'])}</ul>
     </section>
   </div>
   {f'<div class="gallery">{gallery}</div>' if gallery else ''}
   <div class="next">
-    <span>Siguiente proyecto</span>
-    <a href="{nxt['slug']}.html">{escape(nxt['titulo'])} →</a>
+    <div>
+      <span>¿Algo parecido para tu negocio?</span>
+      <a class="button" href="{whatsapp_url()}" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+    </div>
+    <div class="next-project">
+      <span>Siguiente proyecto</span>
+      <a href="{nxt['slug']}.html">{escape(nxt['titulo'])} →</a>
+    </div>
   </div>
 </main>"""
-    html += footer()
+    html += footer(depth=1)
     (SITE / "proyectos" / f"{p['slug']}.html").write_text(html, encoding="utf-8")
 
 
 def main():
     (SITE / "proyectos").mkdir(parents=True, exist_ok=True)
+    for old in (SITE / "proyectos").glob("*.html"):
+        old.unlink()
     for p in PROYECTOS:
         for name in [p.get("portada")] + [n for n, _ in p["imagenes"]]:
             if name and not (IMG / name).exists():

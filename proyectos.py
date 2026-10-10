@@ -4,13 +4,19 @@ Regla: todo anonimo. Sin nombres de clientes ni de la empresa, y capturas con da
 """
 
 PERFIL = {
+    "marca": "DGLab",
     "nombre": "Agustín Denicola",
-    "rol": "Desarrollo de sistemas web a medida",
+    "rol": "Software a medida para negocios",
+    "titulo": "Software a medida para negocios que quieren trabajar mejor.",
     "bajada": (
-        "Armo herramientas para negocios reales: sistemas de gestión, turnos y pedidos online, "
-        "apps de campo y automatizaciones con IA, desde la primera charla hasta tenerlas online."
+        "Convertimos procesos, problemas e ideas en herramientas digitales simples, útiles y hechas a medida: "
+        "sistemas de gestión, turnos y pedidos online, apps de campo y automatización con IA."
     ),
-    "email": "denicolaagustin46@gmail.com",
+    "fundador": (
+        "DGLab es el estudio de Agustín Denicola. Trabajo directo con cada cliente, desde la primera charla "
+        "hasta tener la herramienta online y funcionando."
+    ),
+    "email": "labdglab@gmail.com",
     "whatsapp": "5493487207561",  # formato wa.me: 549 + caracteristica + numero
     "linkedin": "",  # ej: "https://www.linkedin.com/in/usuario"
     "github": "",  # los repos de clientes son privados; sumar solo si hay proyectos publicos
@@ -92,7 +98,7 @@ PROYECTOS = [
         "slug": "mostrador-corralon",
         "titulo": "Mostrador, stock y presupuestos para comercio",
         "resumen": "Más de 1.300 productos con búsqueda por código o por cómo los pide el cliente, presupuestos, ventas y cierres de caja.",
-        "tipo": "Cliente · En uso local",
+        "tipo": "Cliente",
         "portada": "corralon-mostrador.webp",
         "problema": "Precios en listas de proveedores, stock de memoria y presupuestos a mano. En el mostrador se perdía tiempo buscando cada producto.",
         "solucion": [
@@ -123,10 +129,27 @@ PROYECTOS = [
         "imagenes": [("municipio-dashboard.webp", "Dashboard de cortes con estados, tipos y tiempos de resolución")],
     },
     {
+        "slug": "dashboard-monitoreo-operativo",
+        "titulo": "Dashboard de monitoreo operativo",
+        "resumen": "Una sola pantalla para ver eventos, riesgos, cumplimiento de SLA y alertas de una operación industrial.",
+        "tipo": "Proyecto de empresa · Prototipo",
+        "portada": "dashboard-monitoreo.webp",
+        "problema": "Propuesta para reunir en una sola vista la información de la operación que llega por distintos canales: WhatsApp, sensores, formularios y mails.",
+        "solucion": [
+            "Indicadores clave: eventos detectados, riesgo alto, SLA, tiempo medio de respuesta e informes automatizados.",
+            "Tendencia diaria de eventos por severidad y ranking de riesgo por área.",
+            "Alertas recientes y mapa de criticidad por frecuencia e impacto.",
+            "Estado de los canales integrados: WhatsApp, sensores, formularios y PDF/mails.",
+        ],
+        "resultado": "Prototipo visual de alta fidelidad para presentar a un cliente.",
+        "stack": ["HTML", "CSS", "Visualización de datos"],
+        "imagenes": [("dashboard-monitoreo.webp", "Vista general del dashboard de monitoreo")],
+    },
+    {
         "slug": "relevamiento-industrial",
         "titulo": "App de relevamiento industrial en campo",
         "resumen": "Guía al técnico equipo por equipo, con fotos obligatorias y datos, sin necesidad de internet.",
-        "tipo": "Proyecto de empresa · En uso",
+        "tipo": "Proyecto de empresa",
         "portada": "relevamiento-crear.webp",
         "problema": "Los relevamientos en planta se hacían con planillas y fotos sueltas en el celular. Ordenar todo después llevaba mucho tiempo.",
         "solucion": [
@@ -174,18 +197,39 @@ PROYECTOS = [
         "stack": ["Python", "Docker", "SharePoint"],
         "imagenes": [],
     },
+    {
+        "slug": "app-finanzas-y-rutina",
+        "titulo": "App personal de finanzas y rutina",
+        "resumen": "Plata, trabajo, estudio y hábitos en un solo lugar, con cierre mensual exportable a Excel.",
+        "tipo": "Proyecto propio",
+        "portada": "finanzas-plata.webp",
+        "problema": "Gastos en una app, horas de trabajo en otra, objetivos de ahorro en una planilla y el estudio en la cabeza.",
+        "solucion": [
+            "Ingresos y gastos por categoría, con cierre mensual exportable a Excel.",
+            "Ahorros e inversiones con objetivos y avance.",
+            "Registro de jornada con horas normales y extra, bloques de estudio y seguimiento del gimnasio.",
+            "Recordatorios periódicos para no cortar la rutina.",
+        ],
+        "resultado": "Funciona en la compu sin internet, con los datos guardados en el propio navegador.",
+        "stack": ["HTML", "CSS", "JavaScript", "Python"],
+        "imagenes": [
+            ("finanzas-plata.webp", "Ingresos y gastos del mes"),
+            ("finanzas-ahorros.webp", "Ahorros e inversiones con objetivos"),
+            ("finanzas-mobile.webp", "Inicio desde el celular"),
+        ],
+    },
 ]
 
 SERVICIOS = [
-    ("Sistemas de gestión", "Para reemplazar el Excel: stock, ventas, socios, liquidaciones y reportes."),
-    ("Turnos y pedidos online", "Que el cliente reserve o pida solo, y que al negocio le llegue todo ordenado."),
-    ("Apps de campo", "Para trabajar en planta o en la calle, con fotos y sin depender de internet."),
-    ("Automatización con IA", "Leer WhatsApp, PDFs o imágenes y convertirlos en datos útiles."),
+    ("Sistemas a medida", "Herramientas de gestión adaptadas a la forma real de trabajar de tu equipo."),
+    ("Automatización", "Menos tareas repetitivas, menos errores y más tiempo para lo importante."),
+    ("Datos e inteligencia artificial", "Tableros, reportes e IA aplicados a decisiones y procesos concretos."),
+    ("Mapas y relevamientos", "Mapas interactivos, recorridos y visualización de información de campo."),
 ]
 
 PROCESO = [
-    ("Entiendo cómo trabajás", "Miro tu Excel, tus mensajes y tu día a día antes de proponer nada."),
+    ("Entendemos cómo trabajás", "Miramos tu Excel, tus mensajes y tu día a día antes de proponer nada."),
     ("Prototipo rápido", "Ves una primera versión funcionando con tus propios datos."),
-    ("Ajustes con uso real", "La usás, me contás qué falta y lo corregimos."),
+    ("Ajustes con uso real", "La usás, nos contás qué falta y lo corregimos."),
     ("Online y con soporte", "Queda publicada, con copias de seguridad y soporte."),
 ]
