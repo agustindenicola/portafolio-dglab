@@ -76,7 +76,8 @@ def head(title, description, path, depth=0):
 <meta property="og:image" content="{SITE_URL}/img/og-dglab.jpg" />
 <meta property="og:url" content="{SITE_URL}/{path}" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="{prefix}favicon.png" type="image/png" />
+<link rel="icon" href="{prefix}favicon.ico?v=2" sizes="any" />
+<link rel="icon" href="{prefix}favicon.png?v=2" type="image/png" />
 <link rel="apple-touch-icon" href="{prefix}img/dglab-icono.png" />
 {FONTS}
 <link rel="stylesheet" href="{prefix}styles.css" />
