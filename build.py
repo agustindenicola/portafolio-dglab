@@ -34,7 +34,7 @@ def is_tall(name):
 
 def head(title, description, image, path, depth=0):
     prefix = "../" * depth
-    og_image = f"{SITE_URL}/img/{image}" if image else f"{SITE_URL}/img/agencia-panel.webp"
+    og_image = f"{SITE_URL}/img/og-portafolio.jpg"
     return f"""<!doctype html>
 <html lang="es">
 <head>
