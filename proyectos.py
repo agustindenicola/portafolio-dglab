@@ -11,7 +11,7 @@ PERFIL = {
         "apps de campo y automatizaciones con IA, desde la primera charla hasta tenerlas online."
     ),
     "email": "denicolaagustin46@gmail.com",
-    "whatsapp": "",  # ej: "5491100000000" (sin + ni espacios)
+    "whatsapp": "5493487207561",  # formato wa.me: 549 + caracteristica + numero
     "linkedin": "",  # ej: "https://www.linkedin.com/in/usuario"
     "github": "",  # los repos de clientes son privados; sumar solo si hay proyectos publicos
 }
