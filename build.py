@@ -23,6 +23,8 @@ FONTS = (
     '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />'
 )
 # Un color por proyecto, en orden.
+# Estadisticas de visitas sin cookies (cuenta en umami.is).
+UMAMI_ID = "85720f9e-abdc-4577-87f2-56e73641223c"
 ACENTOS = ["#7c3aed", "#0284c7", "#059669", "#4f46e5", "#0e7490"]
 # Frases que rotan en el titulo de la portada; la ultima es la que queda sin JS.
 ROTATIVAS = ["vender más", "ordenar su stock", "cobrar sin errores", "atender mejor", "trabajar mejor"]
@@ -84,6 +86,7 @@ def head(title, description, path, depth=0):
 <script>document.documentElement.classList.add("js");</script>
 {datos_google() if depth == 0 else ""}
 <script src="{prefix}app.js" defer></script>
+<script defer src="https://cloud.umami.is/script.js" data-website-id="{UMAMI_ID}"></script>
 </head>
 <body>
 <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>"""
@@ -130,9 +133,9 @@ def whatsapp_url():
 def contact_links(whatsapp=True):
     links = []
     if whatsapp and PERFIL.get("whatsapp"):
-        links.append(f'<a class="button button-white" href="{whatsapp_url()}" target="_blank" rel="noopener">Escribinos por WhatsApp</a>')
+        links.append(f'<a class="button button-white" href="{whatsapp_url()}" target="_blank" rel="noopener" data-umami-event="WhatsApp contacto">Escribinos por WhatsApp</a>')
     if PERFIL.get("email"):
-        links.append(f'<a class="button button-ghost" href="mailto:{PERFIL["email"]}?subject={quote("Consulta por un proyecto")}">{escape(PERFIL["email"])}</a>')
+        links.append(f'<a class="button button-ghost" data-umami-event="Email" href="mailto:{PERFIL["email"]}?subject={quote("Consulta por un proyecto")}">{escape(PERFIL["email"])}</a>')
     if PERFIL.get("linkedin"):
         links.append(f'<a class="button button-ghost" href="{PERFIL["linkedin"]}" target="_blank" rel="noopener">LinkedIn</a>')
     if PERFIL.get("github"):
@@ -227,7 +230,7 @@ def index():
       <p class="lead">{escape(PERFIL['bajada'])}</p>
       <div class="actions">
         <a class="button" href="#proyectos">Ver proyectos</a>
-        <a class="button button-ghost" href="{whatsapp_url()}" target="_blank" rel="noopener">Hablemos por WhatsApp</a>
+        <a class="button button-ghost" href="{whatsapp_url()}" target="_blank" rel="noopener" data-umami-event="WhatsApp portada">Hablemos por WhatsApp</a>
       </div>
     </div>
     <div class="hero-visual" aria-hidden="true">
@@ -318,7 +321,7 @@ def index():
         <p class="bubble bubble-in">¡Hola! Contanos qué necesitás 👋</p>
         <p class="bubble bubble-out" id="consulta-preview">Hola DGLab! Vi su página y quería consultar por un proyecto.</p>
       </div>
-      <a class="button chat-send" id="consulta-enviar" href="{whatsapp_url()}" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <a class="button chat-send" id="consulta-enviar" href="{whatsapp_url()}" target="_blank" rel="noopener" data-umami-event="WhatsApp armador">Enviar por WhatsApp</a>
     </div>
   </div>
 </section>
@@ -366,7 +369,7 @@ def project_page(i, p):
   <div class="next">
     <div class="next-cta reveal">
       <span>¿Algo parecido para tu negocio?</span>
-      <a class="button" href="{whatsapp_url()}" target="_blank" rel="noopener">Escribinos por WhatsApp</a>
+      <a class="button" href="{whatsapp_url()}" target="_blank" rel="noopener" data-umami-event="WhatsApp proyecto" data-umami-event-proyecto="{p['slug']}">Escribinos por WhatsApp</a>
     </div>
     <a class="next-project reveal" href="{nxt['slug']}.html" style="--accent: {acento(i + 1)}">
       <span>Siguiente proyecto</span>

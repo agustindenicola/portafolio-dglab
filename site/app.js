@@ -124,6 +124,8 @@ if (builder) {
     const mensaje = partes.join(" ");
     preview.textContent = mensaje;
     send.href = `https://wa.me/${builder.dataset.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+    // Para las estadisticas: que rubro eligio quien toca "Enviar".
+    send.dataset.umamiEventRubro = rubro || "sin elegir";
   };
   builder.querySelectorAll(".choices").forEach((group) => {
     group.addEventListener("click", (event) => {
