@@ -18,7 +18,7 @@ SITE_URL = "https://dglab-ar.netlify.app"
 FONTS = (
     '<link rel="preconnect" href="https://fonts.googleapis.com" />'
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />'
-    '<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />'
+    '<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />'
 )
 ICONOS = ["+", "↗", "◇", "⌖"]
 
@@ -42,7 +42,7 @@ def head(title, description, path, depth=0):
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(description)}" />
-<meta name="theme-color" content="#0b1f44" />
+<meta name="theme-color" content="#f5efe6" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="{PERFIL['marca']}" />
 <meta property="og:title" content="{escape(title)}" />
@@ -63,7 +63,7 @@ def nav(depth=0):
     return f"""
 <header class="nav">
   <div class="nav-inner">
-    <a class="brand" href="{prefix}index.html"><img src="{prefix}img/dglab-logo.png" alt="{PERFIL['marca']}" width="183" height="48" /></a>
+    <a class="brand" href="{prefix}index.html"><img src="{prefix}img/dglab-logo-tinta.png" alt="{PERFIL['marca']}" width="152" height="40" /></a>
     <nav class="nav-links">
       <a href="{prefix}index.html#proyectos">Proyectos</a>
       <a href="{prefix}index.html#servicios">Servicios</a>
@@ -72,6 +72,19 @@ def nav(depth=0):
     </nav>
   </div>
 </header>"""
+
+
+def titulo_portada():
+    # Subrayado a mano en el remate del titulo.
+    titulo = escape(PERFIL["titulo"])
+    remate = "trabajar mejor"
+    if remate not in titulo:
+        return titulo
+    trazo = (
+        '<svg viewBox="0 0 300 18" preserveAspectRatio="none" aria-hidden="true">'
+        '<path d="M3 12 C 60 4, 140 3, 297 9" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/></svg>'
+    )
+    return titulo.replace(remate, f'<span class="subrayado">{remate}{trazo}</span>')
 
 
 def whatsapp_url():
@@ -98,7 +111,7 @@ def footer(depth=0):
     return f"""
 <footer class="footer">
   <div class="footer-inner">
-    <img src="{prefix}img/dglab-logo-blanco.png" alt="{PERFIL['marca']}" width="152" height="40" />
+    <img src="{prefix}img/dglab-logo-crema.png" alt="{PERFIL['marca']}" width="137" height="36" />
     <p>{escape(PERFIL['fundador'])}</p>
     <p class="footer-note">Las capturas usan datos de ejemplo y los nombres de clientes se omiten por confidencialidad. © 2026 {PERFIL['marca']}.</p>
   </div>
@@ -149,11 +162,11 @@ def index():
 <section class="hero">
   <div class="hero-inner">
     <p class="eyebrow">{escape(PERFIL['rol'])}</p>
-    <h1>{escape(PERFIL['titulo'])}</h1>
+    <h1>{titulo_portada()}</h1>
     <p class="lead">{escape(PERFIL['bajada'])}</p>
     <div class="actions">
       <a class="button" href="#proyectos">Ver proyectos</a>
-      <a class="button button-ghost-light" href="{whatsapp_url()}" target="_blank" rel="noopener">Hablemos</a>
+      <a class="button button-ghost" href="{whatsapp_url()}" target="_blank" rel="noopener">Hablemos</a>
     </div>
     <ul class="facts">
       <li><strong>{len(PROYECTOS)}</strong><span>proyectos realizados</span></li>
@@ -229,7 +242,7 @@ def project_page(i, p):
     <p class="eyebrow">{escape(p['tipo'])}</p>
     <h1>{escape(p['titulo'])}</h1>
     <p class="lead">{escape(p['resumen'])}</p>
-    <ul class="chips chips-light">{chips(p['stack'])}</ul>
+    <ul class="chips">{chips(p['stack'])}</ul>
   </div>
 </section>
 <main class="project">
