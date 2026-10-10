@@ -55,6 +55,15 @@ document.querySelectorAll(".compare").forEach((box) => {
   const range = box.querySelector(".compare-range");
   const set = (value) => box.style.setProperty("--pos", `${value}%`);
   range.addEventListener("input", () => set(range.value));
+  // "Antes" muestra todo el Excel y "Despues" todo el sistema, con animacion.
+  box.querySelectorAll("[data-go]").forEach((button) => {
+    button.addEventListener("click", () => {
+      box.dataset.stopHint = "1";
+      delete box.dataset.touched;
+      range.value = button.dataset.go;
+      set(button.dataset.go);
+    });
+  });
   if (reduceMotion || !revealer) return;
   // Pista: la barra se mueve sola una vez para mostrar que se puede arrastrar.
   const hint = new IntersectionObserver((entries) => {
@@ -63,7 +72,7 @@ document.querySelectorAll(".compare").forEach((box) => {
     const frames = [50, 72, 28, 50];
     let i = 0;
     const step = () => {
-      if (i >= frames.length || box.dataset.touched) return;
+      if (i >= frames.length || box.dataset.touched || box.dataset.stopHint) return;
       range.value = frames[i];
       set(frames[i]);
       i += 1;
