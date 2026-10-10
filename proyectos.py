@@ -16,10 +16,9 @@ PERFIL = {
         "DGLab es el estudio de Agustín Denicola. Trabajo directo con cada cliente, desde la primera charla "
         "hasta tener la herramienta online y funcionando."
     ),
-    "ciudad": "Zárate",
-    "zona": "Desde Zárate, para negocios de cualquier zona: en persona o por videollamada.",
+    "zona": "Trabajamos con negocios de cualquier lugar, en persona o por videollamada.",
     "sobre_mi": (
-        "Desarrollo sistemas a medida desde Zárate para negocios de cualquier zona. Me ocupo de todo el "
+        "Desarrollo sistemas a medida para negocios. Me ocupo de todo el "
         "proceso: entender cómo trabajás, diseñar, programar, publicar y acompañarte después. "
         "No hay intermediarios: hablás siempre conmigo."
     ),
@@ -258,5 +257,5 @@ PREGUNTAS = [
     ("¿Tengo que saber de computación?", "No. Diseñamos pensando en quien la va a usar todos los días, en la compu o en el celular."),
     ("Ya uso un Excel u otro sistema, ¿empiezo de cero?", "No. Partimos de lo que ya tenés e importamos tus datos para no perder nada."),
     ("¿Los datos son míos?", "Sí. La información es tuya, con copias de seguridad, y la podés descargar en Excel cuando quieras."),
-    ("¿Trabajan solo en Zárate?", "No. Estamos en Zárate y trabajamos con negocios de cualquier zona, en persona o por videollamada."),
+    ("¿Hace falta reunirnos en persona?", "No. Podemos hacer todo por videollamada y WhatsApp, y si preferís, también en persona."),
 ]

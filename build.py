@@ -90,7 +90,7 @@ def head(title, description, path, depth=0):
 
 
 def datos_google():
-    # Ficha para buscadores: negocio local en Zarate que atiende cualquier zona.
+    # Ficha para buscadores: atiende negocios de todo el pais.
     data = {
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
@@ -101,8 +101,7 @@ def datos_google():
         "email": PERFIL["email"],
         "telephone": "+" + PERFIL["whatsapp"],
         "founder": {"@type": "Person", "name": PERFIL["nombre"]},
-        "address": {"@type": "PostalAddress", "addressLocality": PERFIL["ciudad"], "addressRegion": "Buenos Aires", "addressCountry": "AR"},
-        "areaServed": [{"@type": "City", "name": PERFIL["ciudad"]}, {"@type": "Country", "name": "Argentina"}],
+        "areaServed": {"@type": "Country", "name": "Argentina"},
     }
     return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
 
@@ -217,13 +216,13 @@ def index():
     preguntas = "".join(
         f'<details class="faq-item"><summary>{escape(q)}<span aria-hidden="true">+</span></summary><p>{escape(a)}</p></details>' for q, a in PREGUNTAS
     )
-    html = head(f"{PERFIL['marca']} · {PERFIL['rol']} en {PERFIL['ciudad']}", f"{PERFIL['bajada']} {PERFIL['zona']}", "")
+    html = head(f"{PERFIL['marca']} · {PERFIL['rol']}", f"{PERFIL['bajada']} {PERFIL['zona']}", "")
     html += nav()
     html += f"""
 <section class="hero">
   <div class="hero-inner">
     <div class="hero-text">
-      <p class="pill"><span class="dot"></span>{escape(PERFIL['rol'])} · desde {escape(PERFIL['ciudad'])} para todo el país</p>
+      <p class="pill"><span class="dot"></span>{escape(PERFIL['rol'])}</p>
       <h1>{titulo_portada()}</h1>
       <p class="lead">{escape(PERFIL['bajada'])}</p>
       <div class="actions">
