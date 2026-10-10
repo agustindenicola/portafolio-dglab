@@ -278,10 +278,6 @@ def index():
     <h2>¿Cómo podemos <span class="grad">ayudarte?</span></h2>
   </div>
   <div class="services">{servicios}</div>
-  <div class="callout reveal">
-    <h3>No necesitás tener la solución definida</h3>
-    <p>Si tenés una tarea repetitiva, información desordenada, un proceso que podría funcionar mejor o una idea que querés desarrollar, te ayudamos a analizar alternativas y definir el próximo paso.</p>
-  </div>
 </section>
 
 <section id="como-trabajamos" class="section">
@@ -290,18 +286,6 @@ def index():
     <h2>Primero entendemos el problema, <span class="grad">después programamos</span></h2>
   </div>
   <ol class="process">{proceso}</ol>
-</section>
-
-<section class="section about reveal">
-  <div class="about-card">
-    <span class="monogram" aria-hidden="true">AD</span>
-    <div>
-      <p class="eyebrow">Quién está detrás</p>
-      <h2>{escape(PERFIL['nombre'])}</h2>
-      <p class="about-role">Fundador de {PERFIL['marca']}</p>
-      <p class="lead">{escape(PERFIL['sobre_mi'])}</p>
-    </div>
-  </div>
 </section>
 
 <section id="preguntas" class="section">

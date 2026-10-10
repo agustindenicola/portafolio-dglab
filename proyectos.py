@@ -255,11 +255,8 @@ NECESIDADES = [
 ]
 
 PREGUNTAS = [
-    ("¿Cuánto cuesta?", "Depende de lo que necesites. Primero entendemos tu caso y después te pasamos una propuesta clara y por etapas, para que empieces por lo que más te sirve."),
-    ("¿Cuánto tarda?", "Depende del alcance. Siempre buscamos que veas rápido una primera versión funcionando con tus datos, y la mejoramos con el uso real."),
     ("¿Tengo que saber de computación?", "No. Diseñamos pensando en quien la va a usar todos los días, en la compu o en el celular."),
     ("Ya uso un Excel u otro sistema, ¿empiezo de cero?", "No. Partimos de lo que ya tenés e importamos tus datos para no perder nada."),
     ("¿Los datos son míos?", "Sí. La información es tuya, con copias de seguridad, y la podés descargar en Excel cuando quieras."),
-    ("¿Qué pasa si después quiero cambios?", "Se pueden sumar ajustes y funciones nuevas. Te acompañamos después de la entrega."),
     ("¿Trabajan solo en Zárate?", "No. Estamos en Zárate y trabajamos con negocios de cualquier zona, en persona o por videollamada."),
 ]
