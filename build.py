@@ -68,7 +68,7 @@ def head(title, description, path, depth=0):
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(description)}" />
-<meta name="theme-color" content="#fbfaff" />
+<meta name="theme-color" content="#fdfbf6" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="{PERFIL['marca']}" />
 <meta property="og:title" content="{escape(title)}" />
