@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Sistema de gestión para agencia de autos · Agustín Denicola</title>
+<meta name="description" content="Compras, gastos, socios inversores y liquidaciones automáticas, con un portal para que cada inversor vea solo lo suyo." />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Sistema de gestión para agencia de autos · Agustín Denicola" />
+<meta property="og:description" content="Compras, gastos, socios inversores y liquidaciones automáticas, con un portal para que cada inversor vea solo lo suyo." />
+<meta property="og:image" content="https://agustindenicola.netlify.app/img/agencia-panel.webp" />
+<meta property="og:url" content="https://agustindenicola.netlify.app/proyectos/gestion-agencia-autos.html" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="../styles.css" />
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="../index.html"><span class="brand-mark">AD</span>Agustín Denicola</a>
+  <nav class="nav-links">
+    <a href="../index.html#proyectos">Proyectos</a>
+    <a href="../index.html#como-trabajo">Cómo trabajo</a>
+    <a class="button button-small" href="../index.html#contacto">Contacto</a>
+  </nav>
+</header>
+<main class="project">
+  <a class="back" href="../index.html#proyectos">← Todos los proyectos</a>
+  <p class="eyebrow">Cliente · En producción</p>
+  <h1>Sistema de gestión para agencia de autos</h1>
+  <p class="lead">Compras, gastos, socios inversores y liquidaciones automáticas, con un portal para que cada inversor vea solo lo suyo.</p>
+  <ul class="chips"><li>Python</li><li>JavaScript</li><li>PostgreSQL (Supabase)</li><li>Render</li><li>GitHub Actions</li></ul>
+  
+  <div class="project-grid">
+    <section>
+      <h2>El problema</h2>
+      <p>La agencia llevaba todo en un Excel: qué auto compró cada socio, quién pagó cada gasto y cuánto le correspondía a cada uno al vender. Calcular una liquidación llevaba tiempo y era fácil equivocarse.</p>
+      <h2>Resultado</h2>
+      <p>Publicado con dominio propio. Al migrar, la app detectó gastos sin monto y un cálculo de consignaciones que en el Excel daba mal.</p>
+    </section>
+    <section>
+      <h2>Lo que hice</h2>
+      <ul class="checks"><li>Ficha por auto con compra, gastos, venta y resultado.</li><li>Liquidación automática por socio: aporte + gastos que pagó + parte del resultado, con estado pendiente, calculada o pagada.</li><li>Consignaciones: los gastos se recuperan de la venta y la agencia cobra su comisión.</li><li>Portal para inversores externos: cada uno entra con su usuario y ve solo sus autos.</li><li>Historial de cambios con valor anterior y nuevo, comprobantes adjuntos (foto o PDF) y reportes mensuales con descarga.</li><li>Usuarios por rol, recuperación de acceso por WhatsApp y copias de seguridad automáticas semanales.</li></ul>
+    </section>
+  </div>
+  <div class="gallery">
+    <figure class="shot">
+      <a href="../img/agencia-panel.webp" target="_blank" rel="noopener"><img src="../img/agencia-panel.webp" alt="Panel operativo con autos que necesitan atención y estado de la cartera" loading="lazy" width="1440" height="900" /></a>
+      <figcaption>Panel operativo con autos que necesitan atención y estado de la cartera</figcaption>
+    </figure>
+    <figure class="shot tall">
+      <a href="../img/agencia-liquidacion.webp" target="_blank" rel="noopener"><img src="../img/agencia-liquidacion.webp" alt="Ficha de un auto vendido con la liquidación de cada socio" loading="lazy" width="355" height="1549" /></a>
+      <figcaption>Ficha de un auto vendido con la liquidación de cada socio</figcaption>
+    </figure>
+    <figure class="shot">
+      <a href="../img/agencia-reportes.webp" target="_blank" rel="noopener"><img src="../img/agencia-reportes.webp" alt="Reporte del período: ventas, resultado, gastos por categoría y pagos" loading="lazy" width="1440" height="900" /></a>
+      <figcaption>Reporte del período: ventas, resultado, gastos por categoría y pagos</figcaption>
+    </figure>
+    <figure class="shot tall">
+      <a href="../img/agencia-mobile-inversor.webp" target="_blank" rel="noopener"><img src="../img/agencia-mobile-inversor.webp" alt="Portal del inversor desde el celular" loading="lazy" width="780" height="1688" /></a>
+      <figcaption>Portal del inversor desde el celular</figcaption>
+    </figure>
+    <figure class="shot">
+      <a href="../img/agencia-historial.webp" target="_blank" rel="noopener"><img src="../img/agencia-historial.webp" alt="Historial de cambios con el detalle de qué cambió" loading="lazy" width="1440" height="900" /></a>
+      <figcaption>Historial de cambios con el detalle de qué cambió</figcaption>
+    </figure></div>
+  <div class="next">
+    <span>Siguiente proyecto</span>
+    <a href="turnos-online-barberia.html">Turnos online para barbería →</a>
+  </div>
+</main>
+<footer class="footer">
+  <span>© 2026 Agustín Denicola</span>
+  <span>Las capturas usan datos de ejemplo; los nombres de clientes se omiten por confidencialidad.</span>
+</footer>
+</body>
+</html>
