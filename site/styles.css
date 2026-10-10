@@ -1,4 +1,4 @@
-/* DGLab, version clara: fondo blanco, violeta, coral y lima. */
+/* DGLab, version clara: fondo blanco, violeta, celeste y verde clarito. */
 :root {
   --bg: #fbfaff;
   --surface: #ffffff;
@@ -9,10 +9,10 @@
   --muted: #5d5670;
   --violet: #7c3aed;
   --violet-strong: #6d28d9;
-  --coral: #e8553a;
-  --lime: #d4ff3a;
+  --sky: #0ea5e9;
+  --lime: #8ef0b4;
   --shadow: rgba(46, 26, 92, 0.14);
-  --grad: linear-gradient(100deg, #7c3aed 0%, #db2777 50%, #f05a3a 100%);
+  --grad: linear-gradient(100deg, #7c3aed 0%, #0ea5e9 55%, #10b981 100%);
   --radius: 22px;
   --max: 1180px;
   --display: "Bricolage Grotesque", "Inter", system-ui, sans-serif;
@@ -140,7 +140,7 @@ p {
 .blobs span:nth-child(2) {
   top: 120px;
   right: -200px;
-  background: #ff5a3c;
+  background: #38bdf8;
   opacity: 0.16;
   animation-duration: 22s;
 }
@@ -150,7 +150,7 @@ p {
   left: 30%;
   width: 480px;
   height: 480px;
-  background: #db2777;
+  background: #4ade80;
   opacity: 0.1;
   animation-duration: 26s;
 }
@@ -423,7 +423,7 @@ p {
 }
 
 .marquee-track i {
-  color: var(--coral);
+  color: var(--sky);
   font-style: normal;
 }
 
@@ -640,7 +640,7 @@ main {
   height: 100%;
   background:
     radial-gradient(circle at 25% 25%, color-mix(in srgb, var(--accent) 45%, transparent), transparent 55%),
-    radial-gradient(circle at 80% 80%, rgba(255, 122, 89, 0.22), transparent 55%),
+    radial-gradient(circle at 80% 80%, rgba(14, 165, 233, 0.22), transparent 55%),
     var(--surface-2);
 }
 
@@ -798,7 +798,7 @@ main {
 .callout {
   margin-top: 22px;
   padding: 34px 36px;
-  background: linear-gradient(120deg, rgba(124, 58, 237, 0.07), rgba(232, 85, 58, 0.06));
+  background: linear-gradient(120deg, rgba(124, 58, 237, 0.07), rgba(14, 165, 233, 0.07));
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
 }
@@ -855,7 +855,7 @@ main {
   margin: 120px 0 90px;
   padding: 80px 64px;
   color: #fff;
-  background: linear-gradient(120deg, #7c3aed 0%, #db2777 50%, #ff7a59 100%);
+  background: linear-gradient(120deg, #6d28d9 0%, #2563eb 50%, #0891b2 100%);
   border-radius: 32px;
 }
 

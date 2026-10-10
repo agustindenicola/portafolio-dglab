@@ -23,7 +23,7 @@ FONTS = (
     '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />'
 )
 # Un color por proyecto, en orden.
-ACENTOS = ["#7c3aed", "#e8553a", "#4d7c0f", "#0284c7", "#db2777"]
+ACENTOS = ["#7c3aed", "#0284c7", "#059669", "#4f46e5", "#0e7490"]
 # Frases que rotan en el titulo de la portada; la ultima es la que queda sin JS.
 ROTATIVAS = ["vender más", "ordenar su stock", "cobrar sin errores", "atender mejor", "trabajar mejor"]
 MARQUESINA = [
