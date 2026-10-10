@@ -115,7 +115,6 @@ def nav(depth=0):
     <nav class="nav-links">
       <a href="{prefix}index.html#proyectos">Proyectos</a>
       <a href="{prefix}index.html#servicios">Servicios</a>
-      <a href="{prefix}index.html#como-trabajamos">Cómo trabajamos</a>
       <a href="{prefix}index.html#preguntas">Preguntas</a>
       <a class="button button-small" href="{prefix}index.html#contacto">Hablemos</a>
     </nav>
@@ -168,8 +167,13 @@ def chips(items):
     return "".join(f"<li>{escape(item)}</li>" for item in items)
 
 
-def project_card(i, p, featured=False):
-    css = "card card-featured reveal" if featured else "card reveal"
+# Cuantas tarjetas se ven antes de "Ver todos" (sin contar la destacada).
+VISIBLES = 3
+VISIBLES_CELULAR = 3
+
+
+def project_card(i, p, featured=False, extra=""):
+    css = "card card-featured reveal" if featured else f"card reveal {extra}".strip()
     return f"""
     <a class="{css}" href="proyectos/{p['slug']}.html" style="--accent: {acento(i)}" data-tilt>
       <div class="card-cover">{cover(p)}</div>
@@ -267,9 +271,10 @@ def index():
     <h2>Problemas reales, <span class="grad">resueltos a medida</span></h2>
   </div>
   {project_card(0, first, featured=True)}
-  <div class="grid">
-    {''.join(project_card(i, p) for i, p in enumerate(rest, 1))}
+  <div class="grid" id="grilla-proyectos">
+    {''.join(project_card(i, p, extra=("extra" if i > VISIBLES else "extra-m" if i > VISIBLES_CELULAR else "")) for i, p in enumerate(rest, 1))}
   </div>
+  <div class="more-wrap"><button class="button button-ghost more" type="button" data-more="grilla-proyectos">Ver todos los proyectos ({len(PROYECTOS)})</button></div>
 </section>
 
 <section id="servicios" class="section">
@@ -280,13 +285,6 @@ def index():
   <div class="services">{servicios}</div>
 </section>
 
-<section id="como-trabajamos" class="section">
-  <div class="section-head reveal">
-    <p class="eyebrow">Cómo trabajamos</p>
-    <h2>Primero entendemos el problema, <span class="grad">después programamos</span></h2>
-  </div>
-  <ol class="process">{proceso}</ol>
-</section>
 
 <section id="preguntas" class="section">
   <div class="section-head reveal">

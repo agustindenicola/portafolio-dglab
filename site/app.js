@@ -132,3 +132,13 @@ if (builder) {
   builder.addEventListener("submit", (event) => event.preventDefault());
   update();
 }
+
+// "Ver todos los proyectos": despliega las tarjetas ocultas.
+document.querySelectorAll("[data-more]").forEach((button) => {
+  const grid = document.getElementById(button.dataset.more);
+  button.addEventListener("click", () => {
+    grid.classList.add("open");
+    grid.querySelectorAll(".reveal").forEach((el) => el.classList.add("visible"));
+    button.parentElement.remove();
+  });
+});

@@ -1538,3 +1538,24 @@ main {
     padding: 0 20px 20px;
   }
 }
+
+/* "Ver todos los proyectos" */
+.more-wrap {
+  display: none;
+  justify-content: center;
+  margin-top: 30px;
+}
+
+.js .more-wrap {
+  display: flex;
+}
+
+.js .grid:not(.open) .extra {
+  display: none;
+}
+
+@media (max-width: 720px) {
+  .js .grid:not(.open) .extra-m {
+    display: none;
+  }
+}
