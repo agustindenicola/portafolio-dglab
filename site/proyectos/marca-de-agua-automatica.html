@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Marca de agua automática para documentos · DGLab</title>
 <meta name="description" content="Los documentos que se suben a una carpeta compartida salen con la marca de agua de la empresa, sin pasos manuales." />
-<meta name="theme-color" content="#f5efe6" />
+<meta name="theme-color" content="#0b0912" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="DGLab" />
 <meta property="og:title" content="Marca de agua automática para documentos · DGLab" />
@@ -15,59 +15,60 @@
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="../favicon.png" type="image/png" />
 <link rel="apple-touch-icon" href="../img/dglab-icono.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../styles.css" />
+<script>document.documentElement.classList.add("js");</script>
+<script src="../app.js" defer></script>
 </head>
 <body>
+<div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
 <header class="nav">
   <div class="nav-inner">
-    <a class="brand" href="../index.html"><img src="../img/dglab-logo-tinta.png" alt="DGLab" width="152" height="40" /></a>
+    <a class="brand" href="../index.html"><img src="../img/dglab-logo-blanco.png" alt="DGLab" width="137" height="36" /></a>
     <nav class="nav-links">
       <a href="../index.html#proyectos">Proyectos</a>
       <a href="../index.html#servicios">Servicios</a>
       <a href="../index.html#como-trabajamos">Cómo trabajamos</a>
-      <a class="button button-small" href="../index.html#contacto">Contacto</a>
+      <a class="button button-small" href="../index.html#contacto">Hablemos</a>
     </nav>
   </div>
 </header>
-<section class="project-hero">
-  <div class="hero-inner">
+<main class="project" style="--accent: #38bdf8">
+  <section class="project-hero">
     <a class="back" href="../index.html#proyectos">← Todos los proyectos</a>
-    <p class="eyebrow">Proyecto de empresa</p>
+    <div class="card-top"><span class="card-num">09</span><span class="tag">Proyecto de empresa</span></div>
     <h1>Marca de agua automática para documentos</h1>
     <p class="lead">Los documentos que se suben a una carpeta compartida salen con la marca de agua de la empresa, sin pasos manuales.</p>
     <ul class="chips"><li>Python</li><li>Docker</li><li>SharePoint</li></ul>
-  </div>
-</section>
-<main class="project">
+  </section>
   <div class="project-icon"><div class="cover-icon"><span>MA</span></div></div>
   <div class="project-grid">
-    <section>
+    <section class="panel reveal">
       <h2>El problema</h2>
       <p>Cada entrega a clientes requería agregar la marca de agua a mano, documento por documento.</p>
       <h2>Resultado</h2>
       <p>Preparado para correr en servidor con Docker.</p>
     </section>
-    <section class="panel">
+    <section class="panel reveal">
       <h2>Lo que hicimos</h2>
       <ul class="checks"><li>Procesamiento automático de imágenes y documentos.</li><li>Integración con carpetas compartidas de SharePoint.</li><li>Versión web para usar desde el navegador y servicio en servidor con Docker.</li></ul>
     </section>
   </div>
   
   <div class="next">
-    <div>
+    <div class="next-cta reveal">
       <span>¿Algo parecido para tu negocio?</span>
       <a class="button" href="https://wa.me/5493487207561?text=Hola%2C%20vi%20la%20web%20de%20DGLab%20y%20quer%C3%ADa%20consultar%20por%20un%20proyecto." target="_blank" rel="noopener">Escribinos por WhatsApp</a>
     </div>
-    <div class="next-project">
+    <a class="next-project reveal" href="app-finanzas-y-rutina.html" style="--accent: #f472b6">
       <span>Siguiente proyecto</span>
-      <a href="app-finanzas-y-rutina.html">App personal de finanzas y rutina →</a>
-    </div>
+      <strong>App personal de finanzas y rutina →</strong>
+    </a>
   </div>
 </main>
 <footer class="footer">
   <div class="footer-inner">
-    <img src="../img/dglab-logo-crema.png" alt="DGLab" width="137" height="36" />
+    <img src="../img/dglab-logo-blanco.png" alt="DGLab" width="137" height="36" />
     <p>DGLab es el estudio de Agustín Denicola. Trabajo directo con cada cliente, desde la primera charla hasta tener la herramienta online y funcionando.</p>
     <p class="footer-note">Las capturas usan datos de ejemplo y los nombres de clientes se omiten por confidencialidad. © 2026 DGLab.</p>
   </div>

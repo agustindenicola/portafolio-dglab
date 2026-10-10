@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Sistema de gestión para agencia de autos · DGLab</title>
 <meta name="description" content="Compras, gastos, socios inversores y liquidaciones automáticas, con un portal para que cada inversor vea solo lo suyo." />
-<meta name="theme-color" content="#f5efe6" />
+<meta name="theme-color" content="#0b0912" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="DGLab" />
 <meta property="og:title" content="Sistema de gestión para agencia de autos · DGLab" />
@@ -15,79 +15,80 @@
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="../favicon.png" type="image/png" />
 <link rel="apple-touch-icon" href="../img/dglab-icono.png" />
-<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet" />
+<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin /><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 <link rel="stylesheet" href="../styles.css" />
+<script>document.documentElement.classList.add("js");</script>
+<script src="../app.js" defer></script>
 </head>
 <body>
+<div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>
 <header class="nav">
   <div class="nav-inner">
-    <a class="brand" href="../index.html"><img src="../img/dglab-logo-tinta.png" alt="DGLab" width="152" height="40" /></a>
+    <a class="brand" href="../index.html"><img src="../img/dglab-logo-blanco.png" alt="DGLab" width="137" height="36" /></a>
     <nav class="nav-links">
       <a href="../index.html#proyectos">Proyectos</a>
       <a href="../index.html#servicios">Servicios</a>
       <a href="../index.html#como-trabajamos">Cómo trabajamos</a>
-      <a class="button button-small" href="../index.html#contacto">Contacto</a>
+      <a class="button button-small" href="../index.html#contacto">Hablemos</a>
     </nav>
   </div>
 </header>
-<section class="project-hero">
-  <div class="hero-inner">
+<main class="project" style="--accent: #a78bfa">
+  <section class="project-hero">
     <a class="back" href="../index.html#proyectos">← Todos los proyectos</a>
-    <p class="eyebrow">Cliente · En producción</p>
+    <div class="card-top"><span class="card-num">01</span><span class="tag">Cliente · En producción</span></div>
     <h1>Sistema de gestión para agencia de autos</h1>
     <p class="lead">Compras, gastos, socios inversores y liquidaciones automáticas, con un portal para que cada inversor vea solo lo suyo.</p>
     <ul class="chips"><li>Python</li><li>JavaScript</li><li>PostgreSQL (Supabase)</li><li>Render</li><li>GitHub Actions</li></ul>
-  </div>
-</section>
-<main class="project">
+  </section>
   
   <div class="project-grid">
-    <section>
+    <section class="panel reveal">
       <h2>El problema</h2>
       <p>La agencia llevaba todo en un Excel: qué auto compró cada socio, quién pagó cada gasto y cuánto le correspondía a cada uno al vender. Calcular una liquidación llevaba tiempo y era fácil equivocarse.</p>
       <h2>Resultado</h2>
       <p>Publicado con dominio propio. Al migrar, la app detectó gastos sin monto y un cálculo de consignaciones que en el Excel daba mal.</p>
     </section>
-    <section class="panel">
+    <section class="panel reveal">
       <h2>Lo que hicimos</h2>
       <ul class="checks"><li>Ficha por auto con compra, gastos, venta y resultado.</li><li>Liquidación automática por socio: aporte + gastos que pagó + parte del resultado, con estado pendiente, calculada o pagada.</li><li>Consignaciones: los gastos se recuperan de la venta y la agencia cobra su comisión.</li><li>Portal para inversores externos: cada uno entra con su usuario y ve solo sus autos.</li><li>Historial de cambios con valor anterior y nuevo, comprobantes adjuntos (foto o PDF) y reportes mensuales con descarga.</li><li>Usuarios por rol, recuperación de acceso por WhatsApp y copias de seguridad automáticas semanales.</li></ul>
     </section>
   </div>
   <div class="gallery">
-    <figure class="shot">
+    <figure class="shot reveal">
       <a href="../img/agencia-panel.webp" target="_blank" rel="noopener"><img src="../img/agencia-panel.webp" alt="Panel operativo con autos que necesitan atención y estado de la cartera" loading="lazy" width="1440" height="900" /></a>
       <figcaption>Panel operativo con autos que necesitan atención y estado de la cartera</figcaption>
     </figure>
-    <figure class="shot tall">
+    <figure class="shot tall reveal">
       <a href="../img/agencia-liquidacion.webp" target="_blank" rel="noopener"><img src="../img/agencia-liquidacion.webp" alt="Ficha de un auto vendido con la liquidación de cada socio" loading="lazy" width="355" height="1549" /></a>
       <figcaption>Ficha de un auto vendido con la liquidación de cada socio</figcaption>
     </figure>
-    <figure class="shot">
+    <figure class="shot reveal">
       <a href="../img/agencia-reportes.webp" target="_blank" rel="noopener"><img src="../img/agencia-reportes.webp" alt="Reporte del período: ventas, resultado, gastos por categoría y pagos" loading="lazy" width="1440" height="900" /></a>
       <figcaption>Reporte del período: ventas, resultado, gastos por categoría y pagos</figcaption>
     </figure>
-    <figure class="shot tall">
+    <figure class="shot tall reveal">
       <a href="../img/agencia-mobile-inversor.webp" target="_blank" rel="noopener"><img src="../img/agencia-mobile-inversor.webp" alt="Portal del inversor desde el celular" loading="lazy" width="780" height="1688" /></a>
       <figcaption>Portal del inversor desde el celular</figcaption>
     </figure>
-    <figure class="shot">
+    <figure class="shot reveal">
       <a href="../img/agencia-historial.webp" target="_blank" rel="noopener"><img src="../img/agencia-historial.webp" alt="Historial de cambios con el detalle de qué cambió" loading="lazy" width="1440" height="900" /></a>
       <figcaption>Historial de cambios con el detalle de qué cambió</figcaption>
     </figure></div>
   <div class="next">
-    <div>
+    <div class="next-cta reveal">
       <span>¿Algo parecido para tu negocio?</span>
       <a class="button" href="https://wa.me/5493487207561?text=Hola%2C%20vi%20la%20web%20de%20DGLab%20y%20quer%C3%ADa%20consultar%20por%20un%20proyecto." target="_blank" rel="noopener">Escribinos por WhatsApp</a>
     </div>
-    <div class="next-project">
+    <a class="next-project reveal" href="turnos-online-barberia.html" style="--accent: #ff7a59">
       <span>Siguiente proyecto</span>
-      <a href="turnos-online-barberia.html">Turnos online para barbería →</a>
-    </div>
+      <strong>Turnos online para barbería →</strong>
+    </a>
   </div>
 </main>
 <footer class="footer">
   <div class="footer-inner">
-    <img src="../img/dglab-logo-crema.png" alt="DGLab" width="137" height="36" />
+    <img src="../img/dglab-logo-blanco.png" alt="DGLab" width="137" height="36" />
     <p>DGLab es el estudio de Agustín Denicola. Trabajo directo con cada cliente, desde la primera charla hasta tener la herramienta online y funcionando.</p>
     <p class="footer-note">Las capturas usan datos de ejemplo y los nombres de clientes se omiten por confidencialidad. © 2026 DGLab.</p>
   </div>
