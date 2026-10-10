@@ -23,7 +23,7 @@ FONTS = (
     '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />'
 )
 # Un color por proyecto, en orden.
-ACENTOS = ["#a78bfa", "#ff7a59", "#d4ff3a", "#38bdf8", "#f472b6"]
+ACENTOS = ["#7c3aed", "#e8553a", "#4d7c0f", "#0284c7", "#db2777"]
 # Frases que rotan en el titulo de la portada; la ultima es la que queda sin JS.
 ROTATIVAS = ["vender más", "ordenar su stock", "cobrar sin errores", "atender mejor", "trabajar mejor"]
 MARQUESINA = [
@@ -68,7 +68,7 @@ def head(title, description, path, depth=0):
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(description)}" />
-<meta name="theme-color" content="#0b0912" />
+<meta name="theme-color" content="#fbfaff" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="{PERFIL['marca']}" />
 <meta property="og:title" content="{escape(title)}" />
@@ -112,7 +112,7 @@ def nav(depth=0):
     return f"""
 <header class="nav">
   <div class="nav-inner">
-    <a class="brand" href="{prefix}index.html"><img src="{prefix}img/dglab-logo-blanco.png" alt="{PERFIL['marca']}" width="137" height="36" /></a>
+    <a class="brand" href="{prefix}index.html"><img src="{prefix}img/dglab-logo-tinta.png" alt="{PERFIL['marca']}" width="137" height="36" /></a>
     <nav class="nav-links">
       <a href="{prefix}index.html#proyectos">Proyectos</a>
       <a href="{prefix}index.html#servicios">Servicios</a>
@@ -146,7 +146,7 @@ def footer(depth=0):
     return f"""
 <footer class="footer">
   <div class="footer-inner">
-    <img src="{prefix}img/dglab-logo-blanco.png" alt="{PERFIL['marca']}" width="137" height="36" />
+    <img src="{prefix}img/dglab-logo-tinta.png" alt="{PERFIL['marca']}" width="137" height="36" />
     <p>{escape(PERFIL['fundador'])}</p>
     <p class="footer-zone">📍 {escape(PERFIL['zona'])}</p>
     <p class="footer-note">Las capturas usan datos de ejemplo y los nombres de clientes se omiten por confidencialidad. © 2026 {PERFIL['marca']}.</p>
