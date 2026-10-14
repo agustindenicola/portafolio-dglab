@@ -61,6 +61,11 @@ def img(name, alt, css="", prefix="", lazy=True):
     return f'<img src="{prefix}img/{name}" alt="{escape(alt)}" width="{w}" height="{h}"{loading}{clase} />'
 
 
+def url_canonica(path):
+    """Direccion unica de cada pagina (sin .html), para que Google no la cuente dos veces."""
+    return f"{SITE_URL}/{path.removesuffix('.html')}"
+
+
 def head(title, description, path, depth=0):
     prefix = "../" * depth
     return f"""<!doctype html>
@@ -76,7 +81,8 @@ def head(title, description, path, depth=0):
 <meta property="og:title" content="{escape(title)}" />
 <meta property="og:description" content="{escape(description)}" />
 <meta property="og:image" content="{SITE_URL}/img/og-dglab.jpg" />
-<meta property="og:url" content="{SITE_URL}/{path}" />
+<meta property="og:url" content="{url_canonica(path)}" />
+<link rel="canonical" href="{url_canonica(path)}" />
 <meta name="twitter:card" content="summary_large_image" />
 <link rel="icon" href="{prefix}favicon.ico?v=2" sizes="any" />
 <link rel="icon" href="{prefix}favicon.png?v=2" type="image/png" />
@@ -381,6 +387,19 @@ def project_page(i, p):
     (SITE / "proyectos" / f"{p['slug']}.html").write_text(html, encoding="utf-8")
 
 
+def mapa_del_sitio():
+    """sitemap.xml y robots.txt: la lista de paginas que se le entrega a Google."""
+    paginas = [""] + [f"proyectos/{p['slug']}" for p in PROYECTOS]
+    urls = "\n".join(f"  <url><loc>{SITE_URL}/{pagina}</loc></url>" for pagina in paginas)
+    (SITE / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{urls}\n</urlset>\n",
+        encoding="utf-8",
+    )
+    (SITE / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {SITE_URL}/sitemap.xml\n", encoding="utf-8")
+
+
 def main():
     (SITE / "proyectos").mkdir(parents=True, exist_ok=True)
     for old in (SITE / "proyectos").glob("*.html"):
@@ -392,6 +411,7 @@ def main():
     index()
     for i, p in enumerate(PROYECTOS):
         project_page(i, p)
+    mapa_del_sitio()
     print(f"Sitio generado en {SITE}: index + {len(PROYECTOS)} proyectos")
 
 
