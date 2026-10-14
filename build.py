@@ -27,7 +27,7 @@ FONTS = (
 UMAMI_ID = "85720f9e-abdc-4577-87f2-56e73641223c"
 ACENTOS = ["#7c3aed", "#0284c7", "#059669", "#4f46e5", "#0e7490"]
 # Frases que rotan en el titulo de la portada; la ultima es la que queda sin JS.
-ROTATIVAS = ["vender más", "ordenar su stock", "cobrar sin errores", "atender mejor", "trabajar mejor"]
+ROTATIVAS = ["vender más", "ordenar su stock", "cobrar sin errores", "atender mejor", "más eficiencia", "trabajar mejor"]
 MARQUESINA = [
     "Sistemas de gestión", "Turnos online", "Pedidos por WhatsApp", "Liquidaciones automáticas",
     "Apps de campo", "Reportes", "IA aplicada", "Portales para clientes", "Stock y presupuestos",
