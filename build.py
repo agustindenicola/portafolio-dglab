@@ -16,7 +16,7 @@ from proyectos import NECESIDADES, PERFIL, PREGUNTAS, PROCESO, PROYECTOS, RUBROS
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "site"
 IMG = SITE / "img"
-SITE_URL = "https://dglab-ar.netlify.app"
+SITE_URL = "https://dglab-ar.com"
 FONTS = (
     '<link rel="preconnect" href="https://fonts.googleapis.com" />'
     '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />'
