@@ -311,6 +311,7 @@ p {
 
 .rotator {
   display: inline-block;
+  white-space: nowrap;
 }
 
 .rotator-word {
@@ -922,8 +923,18 @@ main {
   font-size: clamp(2.3rem, 5vw, 4rem);
 }
 
-.project-hero .chips {
+.project-cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 20px;
   margin-top: 26px;
+}
+
+.project-cta span {
+  font-family: var(--display);
+  font-size: 1.2rem;
+  font-weight: 700;
 }
 
 .project-hero .card-num {

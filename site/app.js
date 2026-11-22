@@ -116,10 +116,10 @@ if (builder) {
   const update = () => {
     const rubro = selected("rubro")[0];
     const necesidades = selected("necesidad").map((item) => item.charAt(0).toLowerCase() + item.slice(1));
-    const partes = [`Hola DGLab!${name.value.trim() ? ` Soy ${name.value.trim()}.` : ""}`];
-    if (rubro === "Institución") partes.push("Les escribo de una institución.");
-    else if (rubro && rubro !== "Otro") partes.push(`Tengo un negocio de ${rubro.toLowerCase()}.`);
-    partes.push(necesidades.length ? `Me interesa: ${listar(necesidades)}.` : "Vi su página y quería consultar por un proyecto.");
+    const partes = [`¡Hola DGLab!${name.value.trim() ? ` Soy ${name.value.trim()}.` : ""}`];
+    if (rubro === "Gobierno") partes.push("Les escribo desde un organismo de gobierno.");
+    else if (rubro && rubro !== "Otro") partes.push(`Mi negocio es del rubro ${rubro.toLowerCase()}.`);
+    partes.push(necesidades.length ? `Me interesa: ${listar(necesidades)}.` : "Vi tu página y quería consultar por un proyecto.");
     if (detail.value.trim()) partes.push(`Hoy: ${detail.value.trim()}`);
     const mensaje = partes.join(" ");
     preview.textContent = mensaje;

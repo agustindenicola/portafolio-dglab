@@ -122,8 +122,8 @@ def nav(depth=0):
   <div class="nav-inner">
     <a class="brand" href="{prefix}index.html"><img src="{prefix}img/dglab-logo-tinta.png" alt="{PERFIL['marca']}" width="137" height="36" /></a>
     <nav class="nav-links">
-      <a href="{prefix}index.html#proyectos">Proyectos</a>
       <a href="{prefix}index.html#servicios">Servicios</a>
+      <a href="{prefix}index.html#proyectos">Proyectos</a>
       <a href="{prefix}index.html#preguntas">Preguntas</a>
       <a class="button button-small" href="{prefix}index.html#contacto">Hablemos</a>
     </nav>
@@ -131,8 +131,11 @@ def nav(depth=0):
 </header>"""
 
 
+MENSAJE_WHATSAPP = "¡Hola DGLab! Vi tu página y quería consultar por un proyecto."
+
+
 def whatsapp_url():
-    text = quote("Hola, vi la web de DGLab y quería consultar por un proyecto.")
+    text = quote(MENSAJE_WHATSAPP)
     return f"https://wa.me/{PERFIL['whatsapp']}?text={text}"
 
 
@@ -172,10 +175,6 @@ def cover(p, prefix=""):
     return f'<div class="cover-icon"><span>{escape(p.get("icono", "·"))}</span></div>'
 
 
-def chips(items):
-    return "".join(f"<li>{escape(item)}</li>" for item in items)
-
-
 # Cuantas tarjetas se ven antes de "Ver todos" (sin contar la destacada).
 VISIBLES = 3
 VISIBLES_CELULAR = 3
@@ -190,7 +189,6 @@ def project_card(i, p, featured=False, extra=""):
         <div class="card-top"><span class="card-num">{i + 1:02d}</span><span class="tag">{escape(p['rubro'])}</span></div>
         <h3>{escape(p['titulo'])}</h3>
         <p>{escape(p['resumen'])}</p>
-        <ul class="chips">{chips(p['stack'])}</ul>
         <span class="card-link">Ver proyecto <span aria-hidden="true">→</span></span>
       </div>
     </a>"""
@@ -198,13 +196,13 @@ def project_card(i, p, featured=False, extra=""):
 
 def titulo_portada():
     titulo = escape(PERFIL["titulo"])
-    remate = "trabajar mejor"
+    remate = "trabajar mejor."
     if remate not in titulo:
         return titulo
     frases = "|".join(ROTATIVAS)
     return titulo.replace(
         remate,
-        f'<span class="rotator" data-words="{escape(frases)}"><span class="rotator-word">{remate}</span></span>',
+        f'<span class="rotator" data-words="{escape(frases)}"><span class="rotator-word">{remate[:-1]}</span>.</span>',
     )
 
 
@@ -253,16 +251,24 @@ def index():
 
 <main>
 <section class="stats">
-  <div class="stat reveal"><strong data-count="{len(PROYECTOS)}">{len(PROYECTOS)}</strong><span>proyectos realizados</span></div>
-  <div class="stat reveal"><strong data-count="{rubros}">{rubros}</strong><span>rubros distintos: autos, salud, comercio, industria, gobierno y servicios</span></div>
-  <div class="stat reveal"><strong>1 a 1</strong><span>hablás siempre con quien diseña y programa tu herramienta</span></div>
+  <div class="stat reveal"><strong>+<span data-count="{len(PROYECTOS)}">{len(PROYECTOS)}</span></strong><span>proyectos desarrollados</span></div>
+  <div class="stat reveal"><strong>+<span data-count="{rubros}">{rubros}</span></strong><span>rubros abordados: automotriz; comercio; gobierno; hospitalidad y turismo; industria; salud, cuidado personal y estética; entre otros</span></div>
+  <div class="stat reveal"><strong>1 a 1</strong><span>siempre hablarás con quien diseñó y programó tu solución</span></div>
+</section>
+
+<section id="servicios" class="section">
+  <div class="section-head reveal">
+    <p class="eyebrow">Servicios</p>
+    <h2>¿Cómo podemos <span class="grad">ayudarte?</span></h2>
+  </div>
+  <div class="services">{servicios}</div>
 </section>
 
 <section class="section compare-section">
   <div class="section-head reveal">
     <p class="eyebrow">Antes y después</p>
     <h2>Del Excel que nadie entiende <span class="grad">al sistema que usa todo el equipo</span></h2>
-    <p class="lead">Arrastrá la barra o tocá Antes y Después. Mismos datos, otra forma de trabajar.</p>
+    <p class="lead">Arrastrá la barra o tocá “Antes” y “Después”. Los mismos datos, más herramientas para tomar decisiones.</p>
   </div>
   <div class="compare reveal" style="--pos: 50%">
     {img("antes-excel.webp", "Antes: planilla de Excel desordenada", "compare-before")}
@@ -283,16 +289,9 @@ def index():
   <div class="grid" id="grilla-proyectos">
     {''.join(project_card(i, p, extra=("extra" if i > VISIBLES else "extra-m" if i > VISIBLES_CELULAR else "")) for i, p in enumerate(rest, 1))}
   </div>
-  <div class="more-wrap"><button class="button button-ghost more" type="button" data-more="grilla-proyectos">Ver todos los proyectos ({len(PROYECTOS)})</button></div>
+  <div class="more-wrap"><button class="button button-ghost more" type="button" data-more="grilla-proyectos">Ver todos los proyectos</button></div>
 </section>
 
-<section id="servicios" class="section">
-  <div class="section-head reveal">
-    <p class="eyebrow">Servicios</p>
-    <h2>¿Cómo podemos <span class="grad">ayudarte?</span></h2>
-  </div>
-  <div class="services">{servicios}</div>
-</section>
 
 
 <section id="preguntas" class="section">
@@ -325,7 +324,7 @@ def index():
       <div class="chat-head"><span class="chat-avatar">DG</span><div><b>DGLab</b><small>en línea</small></div></div>
       <div class="chat-body">
         <p class="bubble bubble-in">¡Hola! Contanos qué necesitás 👋</p>
-        <p class="bubble bubble-out" id="consulta-preview">Hola DGLab! Vi su página y quería consultar por un proyecto.</p>
+        <p class="bubble bubble-out" id="consulta-preview">{MENSAJE_WHATSAPP}</p>
       </div>
       <a class="button chat-send" id="consulta-enviar" href="{whatsapp_url()}" target="_blank" rel="noopener" data-umami-event="WhatsApp armador">Enviar por WhatsApp</a>
     </div>
@@ -334,6 +333,9 @@ def index():
 </main>"""
     html += footer()
     (SITE / "index.html").write_text(html, encoding="utf-8")
+
+
+PREGUNTA_CTA = "¿Te imaginás algo así en tu negocio?"
 
 
 def project_page(i, p):
@@ -356,7 +358,10 @@ def project_page(i, p):
     <div class="card-top"><span class="card-num">{i + 1:02d}</span><span class="tag">{escape(p['rubro'])}</span></div>
     <h1>{escape(p['titulo'])}</h1>
     <p class="lead">{escape(p['resumen'])}</p>
-    <ul class="chips">{chips(p['stack'])}</ul>
+    <div class="project-cta">
+      <span>{PREGUNTA_CTA}</span>
+      <a class="button" href="{whatsapp_url()}" target="_blank" rel="noopener" data-umami-event="WhatsApp proyecto arriba" data-umami-event-proyecto="{p['slug']}">Escribinos por WhatsApp</a>
+    </div>
   </section>
   {'' if p.get('portada') else f'<div class="project-icon">{cover(p, "../")}</div>'}
   <div class="project-grid">
@@ -374,7 +379,7 @@ def project_page(i, p):
   {f'<div class="gallery">{gallery}</div>' if gallery else ''}
   <div class="next">
     <div class="next-cta reveal">
-      <span>¿Algo parecido para tu negocio?</span>
+      <span>{PREGUNTA_CTA}</span>
       <a class="button" href="{whatsapp_url()}" target="_blank" rel="noopener" data-umami-event="WhatsApp proyecto" data-umami-event-proyecto="{p['slug']}">Escribinos por WhatsApp</a>
     </div>
     <a class="next-project reveal" href="{nxt['slug']}.html" style="--accent: {acento(i + 1)}">
