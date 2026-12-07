@@ -1,2 +1,8 @@
 # El link viejo de Netlify lleva al dominio propio
 https://dglab-ar.netlify.app/* https://dglab-ar.com/:splat 301!
+
+# Proyectos retirados de la web
+/proyectos/avisos-cortes-municipio* / 301
+/proyectos/relevamiento-industrial* / 301
+/proyectos/generador-mel-ocr* / 301
+/proyectos/dashboard-monitoreo-operativo* / 301
