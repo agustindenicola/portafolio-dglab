@@ -30,13 +30,13 @@ ACENTOS = ["#7c3aed", "#0284c7", "#059669", "#4f46e5", "#0e7490"]
 ROTATIVAS = ["vender más", "ordenar su stock", "cobrar sin errores", "atender mejor", "más eficiencia", "trabajar mejor"]
 MARQUESINA = [
     "Sistemas de gestión", "Turnos online", "Pedidos por WhatsApp", "Liquidaciones automáticas",
-    "Apps de campo", "Reportes", "IA aplicada", "Portales para clientes", "Stock y presupuestos",
+    "Tiendas online", "Reportes", "IA aplicada", "Portales para clientes", "Stock y presupuestos",
 ]
 ICONOS_SERVICIO = [
     '<path d="M4 6h16M4 12h16M4 18h10" />',
     '<path d="M13 3 5 14h6l-1 7 8-11h-6z" />',
     '<path d="M4 19V9m6 10V5m6 14v-7m4 7H2" />',
-    '<path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z" /><circle cx="12" cy="10" r="2.5" />',
+    '<path d="M3 5h18v11H3zM8 20h8M12 16v4" />',
 ]
 
 
@@ -186,7 +186,7 @@ def project_card(i, p, featured=False, extra=""):
     <a class="{css}" href="proyectos/{p['slug']}.html" style="--accent: {acento(i)}" data-tilt>
       <div class="card-cover">{cover(p)}</div>
       <div class="card-body">
-        <div class="card-top"><span class="card-num">{i + 1:02d}</span><span class="tag">{escape(p['rubro'])}</span></div>
+        <div class="card-top"><span class="card-num">{i + 1:02d}</span><span class="tag">{escape(p['rubro'])}</span>{'<span class="tag tag-live">En línea</span>' if p.get('link') else ''}</div>
         <h3>{escape(p['titulo'])}</h3>
         <p>{escape(p['resumen'])}</p>
         <span class="card-link">Ver proyecto <span aria-hidden="true">→</span></span>
@@ -252,7 +252,7 @@ def index():
 <main>
 <section class="stats">
   <div class="stat reveal"><strong>+<span data-count="{len(PROYECTOS)}">{len(PROYECTOS)}</span></strong><span>proyectos desarrollados</span></div>
-  <div class="stat reveal"><strong>+<span data-count="{rubros}">{rubros}</span></strong><span>rubros abordados: automotriz; comercio; gobierno; hospitalidad y turismo; industria; salud, cuidado personal y estética; entre otros</span></div>
+  <div class="stat reveal"><strong>+<span data-count="{rubros}">{rubros}</span></strong><span>rubros abordados: automotriz; comercio; hospitalidad y turismo; industria; salud, cuidado personal y estética; finanzas personales; entre otros</span></div>
   <div class="stat reveal"><strong>1 a 1</strong><span>siempre hablarás con quien diseñó y programó tu solución</span></div>
 </section>
 
@@ -338,6 +338,16 @@ def index():
 PREGUNTA_CTA = "¿Te imaginás algo así en tu negocio?"
 
 
+def ver_online(p):
+    """Boton para abrir el proyecto publicado, si esta online."""
+    if not p.get("link"):
+        return ""
+    return (
+        f'<a class="button button-ghost" href="{p["link"]}" target="_blank" rel="noopener" '
+        f'data-umami-event="Ver online" data-umami-event-proyecto="{p["slug"]}">Verlo en vivo ↗</a>'
+    )
+
+
 def project_page(i, p):
     nxt = PROYECTOS[(i + 1) % len(PROYECTOS)]
     gallery = ""
@@ -361,6 +371,7 @@ def project_page(i, p):
     <div class="project-cta">
       <span>{PREGUNTA_CTA}</span>
       <a class="button" href="{whatsapp_url()}" target="_blank" rel="noopener" data-umami-event="WhatsApp proyecto arriba" data-umami-event-proyecto="{p['slug']}">Escribinos por WhatsApp</a>
+      {ver_online(p)}
     </div>
   </section>
   {'' if p.get('portada') else f'<div class="project-icon">{cover(p, "../")}</div>'}

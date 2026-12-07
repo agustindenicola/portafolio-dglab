@@ -10,7 +10,7 @@ PERFIL = {
     "titulo": "Software a medida para negocios que quieren trabajar mejor.",
     "bajada": (
         "Convertimos ideas, procesos y problemas en soluciones digitales simples, útiles, productivas y hechas a medida: "
-        "sistemas de gestión, turnos, pedidos online, mapeos y automatizaciones con IA, entre otras."
+        "sistemas de gestión, turnos, pedidos online, webs y automatizaciones con IA, entre otras."
     ),
     "fundador": (
         "DGLab es la consultora liderada por Agustín Denicola. Trabajamos de manera personalizada con cada cliente "
@@ -90,6 +90,7 @@ PROYECTOS = [
         "rubro": "Cuidado personal y estética",
         "portada": "barberia-reserva.webp",
         "foco": "right top",
+        "link": "https://barberia-mariano-martinez.com",
         "problema": (
             "La coordinación manual de turnos dificultaba la organización diaria, generaba reservas superpuestas y "
             "aumentaba las ausencias por olvidos o falta de recordatorios."
@@ -111,24 +112,28 @@ PROYECTOS = [
     },
     {
         "slug": "landing-tienda-online",
-        "titulo": "Landing 3D para tienda online",
-        "resumen": "Una presentación de producto con modelos 3D que giran al deslizar, conectada a la tienda online para comprar.",
+        "titulo": "Landing 3D con tienda online",
+        "resumen": "La página de un producto para mascotas con los envases en 3D, conectada a su tienda online: cada botón lleva directo al carrito.",
         "rubro": "Comercio",
         "portada": "tienda-portada.webp",
+        "link": "https://pipifixoficial.com",
         "problema": (
-            "Un emprendimiento de botellas reutilizables vendía por su tienda online, pero las fotos de catálogo no "
-            "transmitían la calidad del producto ni lo diferenciaban de la competencia."
+            "Un emprendimiento que arrancaba con un absorbente de pis para perros y gatos necesitaba vender online, pero no "
+            "tenía página, tienda ni dominio, y solo contaba con fotos caseras del producto."
         ),
         "solucion": [
-            "Modelos 3D de cada producto que giran y se acercan a medida que se recorre la página.",
-            "Diseño premium con tipografía editorial y animaciones suaves.",
-            "Botones de compra que llevan directo a cada producto en la tienda online.",
-            "Pensada para verse y andar fluida también en el celular.",
+            "Los envases modelados en 3D con la etiqueta real: giran, abren la tapa y se acomodan a medida que se recorre la página.",
+            "Botones de compra que llevan directo al carrito de la tienda online, con el tamaño elegido.",
+            "Tienda online armada y cargada: productos, fotos retocadas, logo, colores, envíos y medios de pago.",
+            "Dominio propio con candado de seguridad, contacto por WhatsApp y pensada para verse bien en el celular.",
         ],
-        "resultado": "Una vidriera Web que presenta los productos con identidad propia y deriva la venta a la tienda online.",
+        "resultado": (
+            "Una página propia con dominio, que muestra los dos tamaños del producto en 3D con su etiqueta real y lleva "
+            "directo a pagar en su tienda online, sin costos fijos por mes."
+        ),
         "imagenes": [
-            ("tienda-portada.webp", "Portada con los dos productos en 3D"),
-            ("tienda-producto.webp", "Sección de marca con los productos girando"),
+            ("tienda-portada.webp", "Portada con los dos tamaños del producto en 3D"),
+            ("tienda-mobile.webp", "La página desde el celular"),
         ],
     },
     {
@@ -156,6 +161,34 @@ PROYECTOS = [
         ],
     },
     {
+        "slug": "turnos-consultorio-odontologico",
+        "titulo": "Web y turnos online para consultorio odontológico",
+        "resumen": "Los pacientes piden turno solos a cualquier hora y el consultorio maneja agenda, consultas y recordatorios desde un panel.",
+        "rubro": "Salud",
+        "portada": "perio-inicio.webp",
+        "problema": (
+            "Los turnos se coordinaban por teléfono y WhatsApp en el horario de atención, las consultas quedaban "
+            "repartidas en distintos chats y los pacientes se olvidaban de los turnos."
+        ),
+        "solucion": [
+            "Web del consultorio con tratamientos, ubicación, horarios y formulario de consulta.",
+            "Turnos online en tres pasos: día, horario libre y datos del paciente.",
+            "Panel con la agenda, las consultas recibidas y los datos de la web, editables sin saber programar.",
+            "Recordatorio por WhatsApp el día anterior, con un link para que el paciente cancele o cambie su turno.",
+            "Horarios y días de atención configurables, y estadísticas de visitas.",
+        ],
+        "resultado": (
+            "Una web con identidad propia donde el paciente reserva en un minuto y el consultorio tiene todos los turnos "
+            "y consultas ordenados en un solo lugar."
+        ),
+        "imagenes": [
+            ("perio-inicio.webp", "Portada de la web del consultorio"),
+            ("perio-turnos.webp", "Turnos online: día, horario y datos"),
+            ("perio-admin.webp", "Panel con la agenda y los recordatorios del día siguiente"),
+            ("perio-mobile.webp", "La web desde el celular"),
+        ],
+    },
+    {
         "slug": "mostrador-corralon",
         "titulo": "Mostrador, stock y presupuestos para comercio",
         "resumen": "Más de 1.300 productos con búsqueda por código o por cómo los pide el cliente, presupuestos, ventas y cierres de caja.",
@@ -170,86 +203,6 @@ PROYECTOS = [
         ],
         "resultado": "Herramienta local para el mostrador: corre en la compu del negocio, sin depender de Internet.",
         "imagenes": [("corralon-mostrador.webp", "Mostrador: búsqueda de productos y armado de presupuesto")],
-    },
-    {
-        "slug": "avisos-cortes-municipio",
-        "titulo": "Avisos de cortes por WhatsApp para un municipio",
-        "resumen": "Recibe los avisos de cortes desde grupos de WhatsApp, los interpreta con IA y los muestra en panel, dashboard e historial.",
-        "rubro": "Gobierno",
-        "portada": "municipio-dashboard.webp",
-        "problema": (
-            "Los avisos de cortes de servicios se recibían por WhatsApp en distintos formatos, como mensajes de texto e imágenes. "
-            "La información quedaba dispersa, sin un registro centralizado ni una visión general que facilitara su consulta y seguimiento."
-        ),
-        "solucion": [
-            "Conector con grupos de WhatsApp autorizados.",
-            "Interpretación de texto e imagen para clasificar el aviso: imprevisto, programado o restablecido.",
-            "Detección de zona por texto o por calles, y cruce con instituciones sensibles (escuelas, centros de salud).",
-            "Panel operativo, dashboard con tiempos de resolución, mapa, historial y exportación a Excel.",
-        ],
-        "resultado": "Solución que centraliza y organiza los avisos, facilita su consulta y permite visualizar la información de manera integrada.",
-        "imagenes": [("municipio-dashboard.webp", "Dashboard de cortes con estados, tipos y tiempos de resolución")],
-    },
-    {
-        "slug": "relevamiento-industrial",
-        "titulo": "App de relevamiento industrial en campo",
-        "resumen": "Guía al técnico equipo por equipo, con fotos obligatorias y datos, sin necesidad de Internet.",
-        "rubro": "Industria",
-        "portada": "relevamiento-crear.webp",
-        "problema": (
-            "Los relevamientos en planta se realizaban mediante planillas y fotografías almacenadas por separado en los celulares. "
-            "La información quedaba dispersa y requería mucho tiempo de trabajo posterior para organizarla, consolidarla y consultarla."
-        ),
-        "solucion": [
-            "Carga de la lista de equipos desde un archivo, con detección automática de columnas.",
-            "Recorrido tag por tag con campos configurables y fotos obligatorias (lejos, cerca, tag y placa).",
-            "Funciona offline en tablet o celular y muestra el progreso del relevamiento.",
-            "Exportación ordenada: carpeta y ZIP con resumen y fotos por equipo.",
-        ],
-        "resultado": (
-            "Solución disponible como aplicación Web instalable (PWA) y aplicación Android con funcionamiento offline, "
-            "que permite realizar relevamientos directamente en planta, incluso sin conexión a Internet."
-        ),
-        "imagenes": [("relevamiento-crear.webp", "Creación de un relevamiento a partir de la lista de equipos")],
-    },
-    {
-        "slug": "generador-mel-ocr",
-        "titulo": "Lista maestra de equipos a partir de fotos",
-        "resumen": "Lee los tags de los equipos en las fotos del relevamiento y arma la planilla oficial automáticamente.",
-        "rubro": "Industria",
-        "portada": "",
-        "icono": "OCR",
-        "problema": (
-            "Después de cada relevamiento había que mirar foto por foto, anotar el tag de cada equipo y copiar a mano "
-            "sus datos en la lista maestra (MEL), con el riesgo de errores de tipeo y filas mal copiadas."
-        ),
-        "solucion": [
-            "Se suben las fotos del relevamiento y el sistema lee el tag de cada equipo.",
-            "Cada tag se busca en la base de equipos y se copia la fila completa, con la misma estructura oficial.",
-            "Los casos dudosos pasan a una tabla de revisión para validarlos o corregirlos.",
-            "Descarga de la nueva MEL en Excel, con una hoja de trazabilidad de cada foto.",
-        ],
-        "resultado": "Solución que convierte las fotos del relevamiento en la lista maestra de equipos, con control humano solo donde hace falta.",
-        "imagenes": [],
-    },
-    {
-        "slug": "dashboard-monitoreo-operativo",
-        "titulo": "Dashboard de monitoreo operativo",
-        "resumen": "Una sola pantalla para ver eventos, riesgos, cumplimiento de SLA y alertas de una operación industrial.",
-        "rubro": "Industria",
-        "portada": "dashboard-monitoreo.webp",
-        "problema": (
-            "La información de la operación llegaba por distintos canales —WhatsApp, sensores, formularios y correos electrónicos— "
-            "y estaba dispersa. Se necesitaba centralizarla en una única vista para facilitar su consulta, seguimiento y análisis."
-        ),
-        "solucion": [
-            "Indicadores clave: eventos detectados, riesgo alto, SLA, tiempo medio de respuesta e informes automatizados.",
-            "Tendencia diaria de eventos por severidad y ranking de riesgo por área.",
-            "Alertas recientes y mapa de criticidad por frecuencia e impacto.",
-            "Estado de los canales integrados: WhatsApp, sensores, formularios y correos electrónicos.",
-        ],
-        "resultado": "Diseño y desarrollo de una solución de visualización centralizada con información ordenada y lista para la toma de decisiones.",
-        "imagenes": [("dashboard-monitoreo.webp", "Vista general del dashboard de monitoreo")],
     },
     {
         "slug": "asistente-ia-documentacion",
@@ -275,25 +228,6 @@ PROYECTOS = [
         "imagenes": [],
     },
     {
-        "slug": "marca-de-agua-automatica",
-        "titulo": "Marca de agua automática para documentos",
-        "resumen": "Los documentos que se suben a una carpeta compartida salen con la marca de agua de la empresa, sin pasos manuales.",
-        "rubro": "Empresas",
-        "portada": "",
-        "icono": "MA",
-        "problema": (
-            "Cada documento que se entregaba a un cliente requería incorporar manualmente la marca de agua propia de la empresa. "
-            "El proceso debía repetirse archivo por archivo, consumiendo tiempo y esfuerzo operativo."
-        ),
-        "solucion": [
-            "Procesamiento automático de imágenes y documentos.",
-            "Integración con las carpetas compartidas de la empresa.",
-            "Versión Web para usarla desde el navegador y funcionamiento automático en segundo plano.",
-        ],
-        "resultado": "Solución automatizada para incorporar marcas de agua en los documentos.",
-        "imagenes": [],
-    },
-    {
         "slug": "cuentas-claras",
         "titulo": "App de finanzas para el hogar",
         "resumen": "Ingresos, egresos, gastos fijos y tarjetas en cuotas, con recordatorios en el celular y logros para sostener el hábito.",
@@ -316,6 +250,33 @@ PROYECTOS = [
             ("cuentas-mobile.webp", "Vista desde el celular"),
             ("cuentas-tarjetas.webp", "Tarjetas y cuotas comprometidas"),
             ("cuentas-logros.webp", "Logros y racha de días"),
+        ],
+    },
+    {
+        "slug": "app-ahorro-promociones",
+        "titulo": "App para ahorrar con promociones",
+        "resumen": "Te dice con qué tarjeta o billetera conviene pagar en cada lugar, suma lo que ahorrás y te ayuda a dar el primer paso para invertir.",
+        "rubro": "Finanzas personales",
+        "portada": "bolsillo-portada.webp",
+        "foco": "center top",
+        "problema": (
+            "Los descuentos de bancos y billeteras cambian todos los días y están repartidos en decenas de páginas. "
+            "Casi nadie sabe con qué le conviene pagar, y la plata que se podría ahorrar se pierde."
+        ),
+        "solucion": [
+            "Un robot que junta todos los días las promociones de bancos y billeteras virtuales, con revisión antes de publicarlas.",
+            "«Antes de pagar»: ponés dónde y cuánto vas a gastar y te dice con qué medio de pago te conviene.",
+            "Solo muestra las promos que podés usar con tus tarjetas y billeteras, filtradas por día y rubro.",
+            "Cuánto ahorraste en total y por mes, con un objetivo de ahorro y avisos en el celular.",
+            "Paneles para comercios y empresas que quieren sumar sus beneficios, y una sección para aprender a invertir.",
+        ],
+        "resultado": (
+            "Una app que se instala en el celular desde el navegador, con promociones reales actualizadas y el ahorro "
+            "del usuario a la vista para que pagar bien se vuelva costumbre."
+        ),
+        "imagenes": [
+            ("bolsillo-inicio.webp", "Inicio con lo ahorrado y las promos del día"),
+            ("bolsillo-promos.webp", "Promociones filtradas por día, rubro y medio de pago"),
         ],
     },
     {
@@ -350,7 +311,7 @@ SERVICIOS = [
     ("Sistemas a medida", "Herramientas de gestión adaptadas a la forma real de trabajar de tu equipo."),
     ("Automatización", "Menos tareas repetitivas, menos errores y más tiempo para lo importante."),
     ("Datos e inteligencia artificial", "Tableros, reportes e IA para comprender mejor el negocio, optimizar procesos y decidir con información."),
-    ("Mapas y relevamientos", "Mapas interactivos, recorridos y visualización de información de campo."),
+    ("Webs y tiendas online", "Páginas, turnos y pedidos online para que tus clientes te encuentren y compren a cualquier hora."),
 ]
 
 PROCESO = [
