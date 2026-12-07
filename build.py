@@ -80,7 +80,7 @@ def head(title, description, path, depth=0):
 <meta property="og:site_name" content="{PERFIL['marca']}" />
 <meta property="og:title" content="{escape(title)}" />
 <meta property="og:description" content="{escape(description)}" />
-<meta property="og:image" content="{SITE_URL}/img/og-dglab.jpg" />
+<meta property="og:image" content="{SITE_URL}/img/og-dglab.jpg?v=2" />
 <meta property="og:url" content="{url_canonica(path)}" />
 <link rel="canonical" href="{url_canonica(path)}" />
 <meta name="twitter:card" content="summary_large_image" />
@@ -106,7 +106,7 @@ def datos_google():
         "name": PERFIL["marca"],
         "description": PERFIL["bajada"],
         "url": SITE_URL,
-        "image": f"{SITE_URL}/img/og-dglab.jpg",
+        "image": f"{SITE_URL}/img/og-dglab.jpg?v=2",
         "email": PERFIL["email"],
         "telephone": "+" + PERFIL["whatsapp"],
         "founder": {"@type": "Person", "name": PERFIL["nombre"]},
