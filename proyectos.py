@@ -165,7 +165,7 @@ PROYECTOS = [
         "titulo": "Web y turnos online para consultorio odontológico",
         "resumen": "Los pacientes piden turno solos a cualquier hora y el consultorio maneja agenda, consultas y recordatorios desde un panel.",
         "rubro": "Salud",
-        "portada": "perio-inicio.webp",
+        "portada": "consultorio-inicio.webp",
         "problema": (
             "Los turnos se coordinaban por teléfono y WhatsApp en el horario de atención, las consultas quedaban "
             "repartidas en distintos chats y los pacientes se olvidaban de los turnos."
@@ -182,10 +182,10 @@ PROYECTOS = [
             "y consultas ordenados en un solo lugar."
         ),
         "imagenes": [
-            ("perio-inicio.webp", "Portada de la web del consultorio"),
-            ("perio-turnos.webp", "Turnos online: día, horario y datos"),
-            ("perio-admin.webp", "Panel con la agenda y los recordatorios del día siguiente"),
-            ("perio-mobile.webp", "La web desde el celular"),
+            ("consultorio-inicio.webp", "Portada de la web del consultorio"),
+            ("consultorio-turnos.webp", "Turnos online: día, horario y datos"),
+            ("consultorio-admin.webp", "Panel con la agenda y los recordatorios del día siguiente"),
+            ("consultorio-mobile.webp", "La web desde el celular"),
         ],
     },
     {
