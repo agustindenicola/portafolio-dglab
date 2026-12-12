@@ -24,6 +24,7 @@ PERFIL = {
     ),
     "email": "labdglab@gmail.com",
     "whatsapp": "5493487207561",  # formato wa.me: 549 + caracteristica + numero
+    "instagram": "https://www.instagram.com/dglab.ar/",
     "linkedin": "",  # ej: "https://www.linkedin.com/in/usuario"
     "github": "",  # los repos de clientes son privados; sumar solo si hay proyectos publicos
 }
@@ -342,4 +343,139 @@ PREGUNTAS = [
     ("Ya uso un Excel u otro sistema, ¿empiezo de cero?", "No. Partimos de lo que ya tenés e importamos tus datos para no perder nada."),
     ("¿Los datos son míos?", "Sí. La información es tuya, con copias de seguridad, y la podés descargar en Excel cuando quieras."),
     ("¿Hace falta reunirnos en persona?", "No. Podemos hacer todo por videollamada y WhatsApp, y si preferís, también en persona."),
+]
+
+# Paginas por solucion: una por cada cosa que la gente busca en Google.
+# "proyectos" son slugs de PROYECTOS que se muestran como ejemplo.
+SOLUCIONES = [
+    {
+        "slug": "sistema-de-turnos-online",
+        "titulo": "Sistema de turnos online para tu negocio",
+        "titulo_seo": "Sistema de turnos online a medida para barberías, consultorios y estética",
+        "resumen": "Tus clientes reservan solos, a cualquier hora, y vos ves la agenda desde el celular. Sin turnos superpuestos y con recordatorios automáticos.",
+        "para": "Barberías, peluquerías, centros de estética, consultorios, profesionales de la salud y cualquier negocio que trabaje con turnos.",
+        "problemas": [
+            "Coordinar cada turno por WhatsApp o teléfono, entre cliente y cliente.",
+            "Dos personas a la misma hora porque el turno se anotó en dos lugares.",
+            "Clientes que se olvidan y no avisan: un horario perdido que no vuelve.",
+            "No poder dar turnos de noche o el fin de semana, cuando la gente tiene tiempo.",
+        ],
+        "incluye": [
+            "Reserva en pocos pasos: servicio, horario libre y datos de contacto.",
+            "Solo se muestran los horarios disponibles, según la duración de cada servicio.",
+            "Recordatorio automático antes del turno y link para cambiarlo o cancelarlo.",
+            "Panel para manejar días, horarios, descansos, servicios y precios.",
+            "Tu propia página con dominio, sin comisiones por reserva.",
+        ],
+        "proyectos": ["turnos-online-barberia", "turnos-consultorio-odontologico"],
+        "preguntas": [
+            ("¿Tengo que pagar una comisión por cada turno?", "No. El sistema es tuyo: no cobramos por reserva ni por cliente."),
+            ("¿Mis clientes tienen que descargar una app?", "No. Reservan desde un link, en el navegador del celular o la compu."),
+            ("¿Sirve si trabajo con varios profesionales?", "Sí. Se adapta a uno o varios profesionales, cada uno con su agenda y sus servicios."),
+        ],
+    },
+    {
+        "slug": "sistema-de-gestion-a-medida",
+        "titulo": "Sistema de gestión a medida para reemplazar el Excel",
+        "titulo_seo": "Sistema de gestión a medida: stock, ventas, cuentas y reportes",
+        "resumen": "Un sistema hecho para la forma en que trabaja tu negocio: stock, ventas, clientes, cuentas y reportes en un solo lugar, desde la compu o el celular.",
+        "para": "Comercios, distribuidoras, corralones, agencias, hoteles y empresas que hoy se manejan con planillas, cuadernos o varios sistemas que no se hablan entre sí.",
+        "problemas": [
+            "Un Excel que solo entiende una persona y que se rompe si alguien toca una fórmula.",
+            "El stock de la planilla no coincide con lo que hay en el depósito.",
+            "Calcular liquidaciones, comisiones o cuentas lleva horas y es fácil equivocarse.",
+            "No saber con certeza cuánto se vendió o cuánto se ganó en el mes.",
+        ],
+        "incluye": [
+            "Pantallas pensadas para quien las usa todos los días, sin capacitaciones largas.",
+            "Cálculos automáticos: totales, liquidaciones, comisiones y saldos.",
+            "Usuarios con permisos: cada uno ve y toca solo lo que le corresponde.",
+            "Reportes y descargas a Excel cuando los necesites.",
+            "Importamos tus datos actuales para no empezar de cero, con copias de seguridad.",
+        ],
+        "proyectos": ["gestion-agencia-autos", "mostrador-corralon", "consumos-hoteles"],
+        "preguntas": [
+            ("¿Por qué a medida y no un sistema enlatado?", "Porque se adapta a cómo trabajás vos, y no al revés. Pagás por lo que usás, sin módulos de más."),
+            ("¿Qué pasa con los datos que ya tengo?", "Los importamos desde tu Excel o tu sistema actual. Muchas veces, en ese paso, aparecen errores que no sabías que tenías."),
+            ("¿Funciona en el celular?", "Sí. Se usa desde el navegador, en la compu o en el celular, sin instalar nada."),
+        ],
+    },
+    {
+        "slug": "pedidos-online-por-whatsapp",
+        "titulo": "Pedidos online que llegan ordenados a tu WhatsApp",
+        "titulo_seo": "Catálogo y pedidos online por WhatsApp para comercios",
+        "resumen": "Un catálogo online donde tus clientes arman el pedido solos, y te llega completo y ordenado. Chau a mandar fotos una por una y a anotar pedidos a mano.",
+        "para": "Farmacias, almacenes, distribuidoras, tiendas de ropa, emprendimientos y cualquier comercio que hoy recibe pedidos por mensaje.",
+        "problemas": [
+            "Mandar el catálogo foto por foto y contestar “¿precio?” todo el día.",
+            "Pedidos que llegan incompletos o mezclados en distintos chats.",
+            "Listas de precios desactualizadas que generan reclamos.",
+            "Perder ventas por tardar en responder.",
+        ],
+        "incluye": [
+            "Catálogo con buscador, fotos, precios y stock actualizados.",
+            "Carrito: el cliente arma el pedido y lo envía con un toque.",
+            "El pedido te llega por WhatsApp con el detalle completo y el total.",
+            "Panel para cargar productos, cambiar precios y ver los pedidos.",
+            "Opcional: pago online y tienda conectada.",
+        ],
+        "proyectos": ["pedidos-online-farmacia", "landing-tienda-online"],
+        "preguntas": [
+            ("¿Tengo que cambiar mi número de WhatsApp?", "No. Los pedidos te llegan al número que ya usás."),
+            ("¿Puedo actualizar los precios yo?", "Sí. Desde el panel cambiás precios, stock y productos cuando quieras."),
+            ("¿Cobra comisión por venta?", "No. Es tu catálogo, sin comisiones."),
+        ],
+    },
+    {
+        "slug": "automatizacion-e-inteligencia-artificial",
+        "titulo": "Automatizaciones e inteligencia artificial para tu negocio",
+        "titulo_seo": "Automatización de procesos e inteligencia artificial para pymes",
+        "resumen": "Asistentes con IA que responden consultas al instante y automatizaciones que hacen solas las tareas repetitivas. Más tiempo para lo que importa.",
+        "para": "Negocios y equipos que pierden horas contestando lo mismo, pasando datos de un lado a otro o buscando información en documentos y chats.",
+        "problemas": [
+            "Responder las mismas preguntas todos los días, a toda hora.",
+            "Copiar datos a mano entre planillas, sistemas y mensajes.",
+            "Información importante perdida en documentos, PDFs o chats viejos.",
+            "Tareas que dependen de una sola persona y se frenan si no está.",
+        ],
+        "incluye": [
+            "Asistentes con IA entrenados con la información de tu negocio.",
+            "Respuestas automáticas a consultas frecuentes, a cualquier hora.",
+            "Automatización de tareas repetitivas: carga de datos, avisos, reportes.",
+            "Búsqueda inteligente en tus documentos: preguntás y te responde con la fuente.",
+            "Integración con las herramientas que ya usás.",
+        ],
+        "proyectos": ["asistente-ia-documentacion", "app-ahorro-promociones"],
+        "preguntas": [
+            ("¿La IA puede decir cualquier cosa a mis clientes?", "No. Se configura para responder solo con la información de tu negocio, y deriva a una persona cuando hace falta."),
+            ("¿Necesito un equipo técnico?", "No. Lo dejamos funcionando y te enseñamos a usarlo."),
+            ("¿Por dónde conviene empezar?", "Por la tarea que más tiempo te lleva hoy. En la primera charla vemos cuál es."),
+        ],
+    },
+    {
+        "slug": "pagina-web-y-tienda-online",
+        "titulo": "Páginas web y tiendas online que venden",
+        "titulo_seo": "Diseño de páginas web y tiendas online para negocios y emprendimientos",
+        "resumen": "Una web con identidad propia, rápida y pensada para que te escriban o te compren. Con dominio propio y lista para aparecer en Google.",
+        "para": "Emprendimientos, profesionales y negocios que no tienen web, o tienen una que no les trae clientes.",
+        "problemas": [
+            "Depender solo de Instagram para que te encuentren.",
+            "Una web vieja, lenta o que no se ve bien en el celular.",
+            "Visitas que entran y se van sin consultar ni comprar.",
+            "No aparecer cuando alguien busca lo que vendés.",
+        ],
+        "incluye": [
+            "Diseño a medida, con tu marca y tus fotos.",
+            "Pensada primero para el celular, rápida y clara.",
+            "Botones directos a WhatsApp, turnos o carrito.",
+            "Dominio propio y configuración para Google.",
+            "Opcional: tienda online, turnos o catálogo integrado.",
+        ],
+        "proyectos": ["landing-tienda-online", "turnos-consultorio-odontologico"],
+        "preguntas": [
+            ("¿Puedo cambiar textos o fotos después?", "Sí. Te dejamos la forma de hacerlo, o lo hacemos nosotros cuando lo necesites."),
+            ("¿Incluye el dominio?", "Te ayudamos a registrarlo a tu nombre, para que sea tuyo."),
+            ("¿Cuánto tarda?", "Depende del proyecto, pero una web simple puede estar online en pocos días."),
+        ],
+    },
 ]

@@ -1599,3 +1599,70 @@ main {
     display: none;
   }
 }
+
+/* Paginas de soluciones */
+.sol-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.sol-links span {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.sol-links a {
+  padding: 9px 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 0.93rem;
+  font-weight: 600;
+  text-decoration: none;
+  color: inherit;
+  transition: border-color 0.2s ease;
+}
+
+.sol-links a:hover {
+  border-color: var(--line-strong);
+}
+
+.sol-section {
+  margin-top: 70px;
+}
+
+.panel-sub {
+  margin-top: 34px;
+}
+
+.checks-x li::before {
+  background: #e5484d;
+}
+
+.checks-x li::after {
+  content: "×";
+  top: 2px;
+  left: 6px;
+  width: auto;
+  height: auto;
+  border: none;
+  transform: none;
+  color: #fff;
+  font-weight: 800;
+  font-size: 17px;
+  line-height: 22px;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  font-size: 0.93rem;
+}
+
+.footer-links a {
+  color: inherit;
+}

@@ -11,7 +11,7 @@ from PIL import Image
 
 import json
 
-from proyectos import NECESIDADES, PERFIL, PREGUNTAS, PROCESO, PROYECTOS, RUBROS, SERVICIOS
+from proyectos import NECESIDADES, PERFIL, PREGUNTAS, PROCESO, PROYECTOS, RUBROS, SERVICIOS, SOLUCIONES
 
 ROOT = Path(__file__).resolve().parent
 SITE = ROOT / "site"
@@ -66,7 +66,7 @@ def url_canonica(path):
     return f"{SITE_URL}/{path.removesuffix('.html')}"
 
 
-def head(title, description, path, depth=0):
+def head(title, description, path, depth=0, extra_ld=None):
     prefix = "../" * depth
     return f"""<!doctype html>
 <html lang="es">
@@ -91,6 +91,7 @@ def head(title, description, path, depth=0):
 <link rel="stylesheet" href="{prefix}styles.css" />
 <script>document.documentElement.classList.add("js");</script>
 {datos_google() if depth == 0 else ""}
+{json_ld(extra_ld) if extra_ld else ""}
 <script src="{prefix}app.js" defer></script>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="{UMAMI_ID}"></script>
 </head>
@@ -98,8 +99,12 @@ def head(title, description, path, depth=0):
 <div class="blobs" aria-hidden="true"><span></span><span></span><span></span></div>"""
 
 
+def json_ld(data):
+    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
+
+
 def datos_google():
-    # Ficha para buscadores: atiende negocios de todo el pais.
+    # Ficha para buscadores: trabaja online con negocios de cualquier pais de habla hispana.
     data = {
         "@context": "https://schema.org",
         "@type": "ProfessionalService",
@@ -110,9 +115,12 @@ def datos_google():
         "email": PERFIL["email"],
         "telephone": "+" + PERFIL["whatsapp"],
         "founder": {"@type": "Person", "name": PERFIL["nombre"]},
-        "areaServed": {"@type": "Country", "name": "Argentina"},
+        "areaServed": "Worldwide",
+        "availableLanguage": "es",
+        "knowsAbout": [s["titulo_seo"] for s in SOLUCIONES],
+        "sameAs": [u for u in (PERFIL.get("instagram"), PERFIL.get("linkedin")) if u],
     }
-    return f'<script type="application/ld+json">{json.dumps(data, ensure_ascii=False)}</script>'
+    return json_ld(data)
 
 
 def nav(depth=0):
@@ -145,6 +153,8 @@ def contact_links(whatsapp=True):
         links.append(f'<a class="button button-white" href="{whatsapp_url()}" target="_blank" rel="noopener" data-umami-event="WhatsApp contacto">Escribinos por WhatsApp</a>')
     if PERFIL.get("email"):
         links.append(f'<a class="button button-ghost" data-umami-event="Email" href="mailto:{PERFIL["email"]}?subject={quote("Consulta por un proyecto")}">{escape(PERFIL["email"])}</a>')
+    if PERFIL.get("instagram"):
+        links.append(f'<a class="button button-ghost" href="{PERFIL["instagram"]}" target="_blank" rel="noopener" data-umami-event="Instagram">Instagram</a>')
     if PERFIL.get("linkedin"):
         links.append(f'<a class="button button-ghost" href="{PERFIL["linkedin"]}" target="_blank" rel="noopener">LinkedIn</a>')
     if PERFIL.get("github"):
@@ -160,6 +170,7 @@ def footer(depth=0):
     <img src="{prefix}img/dglab-logo-tinta.png" alt="{PERFIL['marca']}" width="137" height="36" />
     <p>{escape(PERFIL['fundador'])}</p>
     <p class="footer-zone">📍 {escape(PERFIL['zona'])}</p>
+    <nav class="footer-links">{''.join(f'<a href="{prefix}soluciones/{s["slug"]}.html">{escape(s["titulo"])}</a>' for s in SOLUCIONES)}{f'<a href="{PERFIL["instagram"]}" target="_blank" rel="noopener">Instagram</a>' if PERFIL.get("instagram") else ""}</nav>
     <p class="footer-note">Las capturas usan datos de ejemplo y los nombres de clientes se omiten por confidencialidad. © 2026 {PERFIL['marca']}.</p>
   </div>
 </footer>
@@ -180,11 +191,11 @@ VISIBLES = 3
 VISIBLES_CELULAR = 3
 
 
-def project_card(i, p, featured=False, extra=""):
+def project_card(i, p, featured=False, extra="", prefix=""):
     css = "card card-featured reveal" if featured else f"card reveal {extra}".strip()
     return f"""
-    <a class="{css}" href="proyectos/{p['slug']}.html" style="--accent: {acento(i)}" data-tilt>
-      <div class="card-cover">{cover(p)}</div>
+    <a class="{css}" href="{prefix}proyectos/{p['slug']}.html" style="--accent: {acento(i)}" data-tilt>
+      <div class="card-cover">{cover(p, prefix)}</div>
       <div class="card-body">
         <div class="card-top"><span class="card-num">{i + 1:02d}</span><span class="tag">{escape(p['rubro'])}</span>{'<span class="tag tag-live">En línea</span>' if p.get('link') else ''}</div>
         <h3>{escape(p['titulo'])}</h3>
@@ -223,7 +234,7 @@ def index():
     preguntas = "".join(
         f'<details class="faq-item"><summary>{escape(q)}<span aria-hidden="true">+</span></summary><p>{escape(a)}</p></details>' for q, a in PREGUNTAS
     )
-    html = head(f"{PERFIL['marca']} · {PERFIL['rol']}", f"{PERFIL['bajada']} {PERFIL['zona']}", "")
+    html = head(f"{PERFIL['marca']} · Software a medida, turnos online y automatización con IA", f"{PERFIL['bajada']} {PERFIL['zona']}", "")
     html += nav()
     html += f"""
 <section class="hero">
@@ -262,6 +273,10 @@ def index():
     <h2>¿Cómo podemos <span class="grad">ayudarte?</span></h2>
   </div>
   <div class="services">{servicios}</div>
+  <div class="sol-links reveal">
+    <span>Soluciones:</span>
+    {''.join(f'<a href="soluciones/{s["slug"]}.html">{escape(s["titulo"])} →</a>' for s in SOLUCIONES)}
+  </div>
 </section>
 
 <section class="section compare-section">
@@ -403,9 +418,88 @@ def project_page(i, p):
     (SITE / "proyectos" / f"{p['slug']}.html").write_text(html, encoding="utf-8")
 
 
+def solution_page(i, s):
+    """Pagina por solucion, pensada para lo que la gente busca en Google."""
+    por_slug = {p["slug"]: (j, p) for j, p in enumerate(PROYECTOS)}
+    tarjetas = "".join(project_card(*por_slug[slug], prefix="../") for slug in s["proyectos"])
+    preguntas = "".join(
+        f'<details class="faq-item"><summary>{escape(q)}<span aria-hidden="true">+</span></summary><p>{escape(a)}</p></details>' for q, a in s["preguntas"]
+    )
+    otras = "".join(f'<a href="{o["slug"]}.html">{escape(o["titulo"])} →</a>' for o in SOLUCIONES if o is not s)
+    ld = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Service",
+                "name": s["titulo_seo"],
+                "description": s["resumen"],
+                "provider": {"@type": "ProfessionalService", "name": PERFIL["marca"], "url": SITE_URL},
+                "areaServed": "Worldwide",
+                "url": url_canonica(f"soluciones/{s['slug']}"),
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in s["preguntas"]
+                ],
+            },
+        ],
+    }
+    html = head(f"{s['titulo_seo']} · {PERFIL['marca']}", s["resumen"], f"soluciones/{s['slug']}.html", depth=1, extra_ld=ld)
+    html += nav(depth=1)
+    html += f"""
+<main class="project" style="--accent: {acento(i)}">
+  <section class="project-hero">
+    <a class="back" href="../index.html#servicios">← Servicios</a>
+    <div class="card-top"><span class="tag">Solución</span><span class="tag">Online · todo el país y el exterior</span></div>
+    <h1>{escape(s['titulo'])}</h1>
+    <p class="lead">{escape(s['resumen'])}</p>
+    <div class="project-cta">
+      <span>¿Querés ver cómo quedaría en tu negocio?</span>
+      <a class="button" href="{whatsapp_url()}" target="_blank" rel="noopener" data-umami-event="WhatsApp solucion arriba" data-umami-event-solucion="{s['slug']}">Escribinos por WhatsApp</a>
+    </div>
+  </section>
+  <div class="project-grid">
+    <section class="panel reveal">
+      <h2>¿Te pasa algo de esto?</h2>
+      <ul class="checks checks-x">{''.join(f'<li>{escape(x)}</li>' for x in s['problemas'])}</ul>
+      <h2 class="panel-sub">Para quién es</h2>
+      <p>{escape(s['para'])}</p>
+    </section>
+    <section class="panel reveal">
+      <h2>Qué incluye</h2>
+      <ul class="checks">{''.join(f'<li>{escape(x)}</li>' for x in s['incluye'])}</ul>
+    </section>
+  </div>
+  <section class="sol-section">
+    <div class="section-head reveal">
+      <p class="eyebrow">Proyectos reales</p>
+      <h2>Así lo resolvimos <span class="grad">para otros negocios</span></h2>
+    </div>
+    <div class="grid">{tarjetas}</div>
+  </section>
+  <section class="sol-section">
+    <div class="section-head reveal">
+      <p class="eyebrow">Preguntas frecuentes</p>
+      <h2>Lo que nos preguntan <span class="grad">sobre esto</span></h2>
+    </div>
+    <div class="faq">{preguntas}</div>
+  </section>
+  <div class="next">
+    <div class="next-cta reveal">
+      <span>Trabajamos online con negocios de todo el país y del exterior. La primera charla es sin cargo.</span>
+      <a class="button" href="{whatsapp_url()}" target="_blank" rel="noopener" data-umami-event="WhatsApp solucion" data-umami-event-solucion="{s['slug']}">Escribinos por WhatsApp</a>
+    </div>
+  </div>
+  <div class="sol-links reveal"><span>Otras soluciones:</span>{otras}</div>
+</main>"""
+    html += footer(depth=1)
+    (SITE / "soluciones" / f"{s['slug']}.html").write_text(html, encoding="utf-8")
+
+
 def mapa_del_sitio():
     """sitemap.xml y robots.txt: la lista de paginas que se le entrega a Google."""
-    paginas = [""] + [f"proyectos/{p['slug']}" for p in PROYECTOS]
+    paginas = [""] + [f"soluciones/{s['slug']}" for s in SOLUCIONES] + [f"proyectos/{p['slug']}" for p in PROYECTOS]
     urls = "\n".join(f"  <url><loc>{SITE_URL}/{pagina}</loc></url>" for pagina in paginas)
     (SITE / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -417,9 +511,10 @@ def mapa_del_sitio():
 
 
 def main():
-    (SITE / "proyectos").mkdir(parents=True, exist_ok=True)
-    for old in (SITE / "proyectos").glob("*.html"):
-        old.unlink()
+    for carpeta in ("proyectos", "soluciones"):
+        (SITE / carpeta).mkdir(parents=True, exist_ok=True)
+        for old in (SITE / carpeta).glob("*.html"):
+            old.unlink()
     for p in PROYECTOS:
         for name in [p.get("portada")] + [n for n, _ in p["imagenes"]]:
             if name and not (IMG / name).exists():
@@ -427,8 +522,10 @@ def main():
     index()
     for i, p in enumerate(PROYECTOS):
         project_page(i, p)
+    for i, s in enumerate(SOLUCIONES):
+        solution_page(i, s)
     mapa_del_sitio()
-    print(f"Sitio generado en {SITE}: index + {len(PROYECTOS)} proyectos")
+    print(f"Sitio generado en {SITE}: index + {len(SOLUCIONES)} soluciones + {len(PROYECTOS)} proyectos")
 
 
 if __name__ == "__main__":
